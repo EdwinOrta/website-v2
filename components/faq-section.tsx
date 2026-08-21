@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, MessageCircle } from "lucide-react"
 import { useScrollReveal, useStaggerReveal } from "@/hooks/use-scroll-reveal"
 
 const faqs = [
@@ -32,29 +32,34 @@ const faqs = [
 ]
 
 export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const [openIndex, setOpenIndex] = useState<number | null>(0)
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal()
-  const { containerRef: listRef, visibleItems } = useStaggerReveal(faqs.length, { threshold: 0.05 })
+  const { containerRef: listRef, visibleItems } = useStaggerReveal(faqs.length)
 
-  const toggle = (index: number) => {
+  function toggle(index: number) {
     setOpenIndex(openIndex === index ? null : index)
   }
 
   return (
-    <section id="faq" className="py-20 md:py-32 bg-card">
-      <div className="mx-auto max-w-3xl px-4">
+    <section id="faq" className="relative scroll-mt-24 overflow-hidden bg-background py-20 md:py-28">
+      <div className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-primary/15 blur-3xl" />
+      <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-secondary/15 blur-3xl" />
+      <div className="relative mx-auto max-w-3xl px-4">
         {/* Header */}
         <div
           ref={headerRef}
-          className={`text-center mb-12 md:mb-16 transition-all duration-700 ease-out ${
+          className={`text-center mb-14 transition-all duration-700 ease-out ${
             headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
           <p className="text-sm uppercase tracking-[0.25em] text-primary font-semibold mb-3">
             Preguntas Frecuentes
           </p>
-          <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground text-balance">
-            Resolvemos tus dudas
+          <h2 className="font-serif text-3xl md:text-5xl font-bold text-foreground text-balance">
+            ¿Tienes{" "}
+            <span className="font-dancing text-4xl md:text-6xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              dudas?
+            </span>
           </h2>
         </div>
 
@@ -67,22 +72,22 @@ export default function FaqSection() {
                 key={index}
                 className={`rounded-2xl border transition-all duration-500 ease-out ${
                   isOpen
-                    ? "border-primary/30 bg-background shadow-md shadow-primary/5"
-                    : "border-border bg-background hover:border-primary/20"
+                    ? "border-primary/40 bg-card shadow-lg shadow-primary/10"
+                    : "border-foreground/10 bg-card/70 hover:border-primary/40"
                 } ${visibleItems[index] ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6"}`}
               >
                 <button
                   onClick={() => toggle(index)}
-                  className="flex w-full items-center justify-between px-5 py-4 md:px-6 md:py-5 text-left"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left md:px-6 md:py-5"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-sm md:text-base font-semibold text-foreground pr-4 leading-relaxed">
+                  <span className="text-sm font-semibold leading-relaxed text-foreground md:text-base">
                     {faq.question}
                   </span>
                   <ChevronDown
                     size={20}
-                    className={`flex-shrink-0 text-muted-foreground transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-primary" : ""
+                    className={`flex-shrink-0 transition-transform duration-300 ${
+                      isOpen ? "rotate-180 text-primary" : "text-muted-foreground"
                     }`}
                   />
                 </button>
@@ -91,13 +96,25 @@ export default function FaqSection() {
                     isOpen ? "max-h-60 opacity-100" : "max-h-0 opacity-0"
                   }`}
                 >
-                  <p className="px-5 pb-5 md:px-6 md:pb-6 text-sm md:text-base text-muted-foreground leading-relaxed">
+                  <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground md:px-6 md:pb-6 md:text-base">
                     {faq.answer}
                   </p>
                 </div>
               </div>
             )
           })}
+        </div>
+
+        <div className="mt-10 text-center">
+          <a
+            href="https://wa.me/525579388566"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-6 py-3 text-sm font-semibold text-primary transition-all hover:bg-primary hover:text-primary-foreground"
+          >
+            <MessageCircle size={16} />
+            ¿Tienes otra duda? Escríbenos
+          </a>
         </div>
       </div>
     </section>

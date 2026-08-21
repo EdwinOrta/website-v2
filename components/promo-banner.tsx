@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 
 const PROMO_ACTIVE = true
-const PROMO_END_DATE = new Date("2026-04-03T23:59:59")
+const PROMO_END_DATE = new Date("2026-08-30T23:59:59")
 
 function getTimeRemaining(endDate: Date) {
   const now = new Date()
@@ -22,7 +22,7 @@ function pad(n: number) {
   return String(n).padStart(2, "0")
 }
 
-function CountdownDigit({ value, label, compact = false }: { value: string; label: string; compact?: boolean }) {
+function CountdownDigit({ value, label, compact = false }: { value: string; label?: string; compact?: boolean }) {
   const prevValue = useRef(value)
   const [tick, setTick] = useState(false)
 
@@ -39,9 +39,8 @@ function CountdownDigit({ value, label, compact = false }: { value: string; labe
     <div className="flex flex-col items-center gap-0.5">
       <span
         className={`
-          relative bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center
-          font-bold text-white tabular-nums shadow-lg shadow-black/10 border border-white/10
-          transition-all duration-300
+          relative bg-black/25 rounded-lg flex items-center justify-center
+          font-bold text-white tabular-nums shadow-lg shadow-black/20 border border-white/25
           ${compact ? "w-7 h-7 text-xs" : "w-11 h-11 md:w-14 md:h-14 text-lg md:text-2xl"}
           ${tick ? "animate-tick" : ""}
         `}
@@ -77,7 +76,7 @@ export default function PromoBanner() {
     if (!sentinel) return
     const observer = new IntersectionObserver(
       ([entry]) => setIsSticky(!entry.isIntersecting),
-      { threshold: 0 }
+      { rootMargin: "-64px 0px 0px 0px", threshold: 0 }
     )
     observer.observe(sentinel)
     return () => observer.disconnect()
@@ -93,58 +92,76 @@ export default function PromoBanner() {
         id="promo"
         className={`
           sticky top-16 z-40 overflow-hidden
-          bg-gradient-to-r from-secondary via-primary to-secondary
-          transition-all duration-300
+          bg-gradient-to-r from-[hsl(158,72%,20%)] via-primary to-[hsl(150,64%,32%)]
+          transition-[height,box-shadow] duration-300 ease-out
           ${mounted ? "animate-slide-down" : "opacity-0 -translate-y-full"}
-          ${isSticky ? "shadow-lg" : ""}
+          ${isSticky ? "h-12 shadow-lg shadow-black/40" : "h-[160px] md:h-[112px]"}
         `}
       >
         {/* Animated shimmer overlay */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/15 to-transparent" />
         </div>
 
-        {!isSticky && (
-          <>
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-accent opacity-60 animate-pulse" />
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-accent opacity-60 animate-pulse" />
-          </>
-        )}
+        <div
+          className={`absolute left-4 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-accent transition-opacity duration-300 ${
+            isSticky ? "opacity-0" : "opacity-70 animate-pulse"
+          }`}
+        />
+        <div
+          className={`absolute right-4 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-accent transition-opacity duration-300 ${
+            isSticky ? "opacity-0" : "opacity-70 animate-pulse"
+          }`}
+        />
 
-        <div className={`relative mx-auto max-w-5xl px-4 flex items-center justify-center gap-3 md:gap-8 transition-all duration-300 ${
-          isSticky ? "py-1.5 flex-row" : "py-5 md:py-4 flex-col md:flex-row"
-        }`}>
-          <div className="text-center md:text-left">
-            <p className={`text-white font-bold tracking-wide leading-tight transition-all duration-300 ${
-              isSticky ? "text-xs" : "text-base md:text-lg"
-            }`}>
-              50% de descuento en tu primer curso
-            </p>
-            {!isSticky && (
+        {/* Capa expandida (cuando no esta fija) */}
+        <div
+          className={`absolute inset-0 transition-opacity duration-300 ease-out ${
+            isSticky ? "opacity-0" : "opacity-100"
+          }`}
+        >
+          <div className="mx-auto max-w-5xl h-full px-4 flex items-center justify-center gap-3 md:gap-8 flex-col md:flex-row">
+            <div className="text-center md:text-left">
+              <p className="font-bold tracking-wide leading-tight text-white text-base md:text-lg">
+                <span className="text-[hsl(45,100%,68%)]">50%</span> de descuento en tu primer curso
+              </p>
               <p className="text-white/80 text-xs md:text-sm font-medium mt-0.5">
                 La oferta termina en:
               </p>
-            )}
+            </div>
+            <div className="hidden md:block w-px h-6 bg-white/30" />
+            <div className="flex items-center gap-1.5 md:gap-3 md:items-start">
+              <CountdownDigit value={pad(time.days)} label="Dias" />
+              <span className="font-light text-white/50 text-xl md:text-2xl md:mt-3">:</span>
+              <CountdownDigit value={pad(time.hours)} label="Hrs" />
+              <span className="font-light text-white/50 text-xl md:text-2xl md:mt-3">:</span>
+              <CountdownDigit value={pad(time.minutes)} label="Min" />
+              <span className="font-light text-white/50 text-xl md:text-2xl md:mt-3">:</span>
+              <CountdownDigit value={pad(time.seconds)} label="Seg" />
+            </div>
           </div>
+        </div>
 
-          <div className="hidden md:block w-px h-6 bg-white/25" />
-
-          <div className={`flex items-center gap-1.5 transition-all duration-300 ${
-            isSticky ? "" : "md:gap-3 items-start"
-          }`}>
-            <CountdownDigit value={pad(time.days)} label="Dias" compact={isSticky} />
-            <span className={`text-white/40 font-light transition-all duration-300 ${
-              isSticky ? "text-xs" : "text-xl md:text-2xl mt-2 md:mt-3"
-            }`}>:</span>
-            <CountdownDigit value={pad(time.hours)} label="Hrs" compact={isSticky} />
-            <span className={`text-white/40 font-light transition-all duration-300 ${
-              isSticky ? "text-xs" : "text-xl md:text-2xl mt-2 md:mt-3"
-            }`}>:</span>
-            <CountdownDigit value={pad(time.minutes)} label="Min" compact={isSticky} />
-            <span className={`text-white/40 font-light transition-all duration-300 ${
-              isSticky ? "text-xs" : "text-xl md:text-2xl mt-2 md:mt-3"
-            }`}>:</span>
-            <CountdownDigit value={pad(time.seconds)} label="Seg" compact={isSticky} />
+        {/* Capa compacta (cuando esta fija) */}
+        <div
+          className={`absolute inset-0 transition-opacity duration-300 ease-out ${
+            isSticky ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <div className="mx-auto max-w-5xl h-full px-4 flex items-center justify-center gap-3 md:gap-8">
+            <p className="font-bold tracking-wide leading-tight text-white text-xs md:text-sm">
+              <span className="text-[hsl(45,100%,68%)]">50%</span> de descuento en tu primer curso
+            </p>
+            <div className="hidden md:block w-px h-5 bg-white/30" />
+            <div className="flex items-center gap-1.5">
+              <CountdownDigit value={pad(time.days)} compact />
+              <span className="font-light text-white/50 text-xs">:</span>
+              <CountdownDigit value={pad(time.hours)} compact />
+              <span className="font-light text-white/50 text-xs">:</span>
+              <CountdownDigit value={pad(time.minutes)} compact />
+              <span className="font-light text-white/50 text-xs">:</span>
+              <CountdownDigit value={pad(time.seconds)} compact />
+            </div>
           </div>
         </div>
       </section>
