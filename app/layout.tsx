@@ -18,9 +18,41 @@ const dancingScript = Dancing_Script({
   subsets: ["latin"],
 });
 
+const SITE_URL = 'https://somoscandelaypicapica.com'
+const SITE_NAME = 'Somos Candela y Pica Pica'
+const SITE_DESCRIPTION =
+  'Aprende a bailar salsa con la mejor comunidad. Clases para todos los niveles en nuestras 2 sucursales.'
+
 export const metadata: Metadata = {
-  title: 'Somos Candela y Pica Pica | Escuela de Baile',
-  description: 'Aprende a bailar salsa con la mejor comunidad. Clases para todos los niveles en nuestras 2 sucursales.',
+  metadataBase: new URL(SITE_URL),
+  title: `${SITE_NAME} | Escuela de Baile`,
+  description: SITE_DESCRIPTION,
+  icons: {
+    icon: [{ url: '/logo.webp', type: 'image/webp' }],
+    apple: '/apple-touch-icon.png',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'es_MX',
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} | Escuela de Baile`,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Somos Candela y Pica Pica — Escuela de baile de salsa',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${SITE_NAME} | Escuela de Baile`,
+    description: SITE_DESCRIPTION,
+    images: ['/og-image.jpg'],
+  },
 }
 
 export const viewport: Viewport = {

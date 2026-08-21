@@ -6,6 +6,7 @@
     "dev": "next dev --turbo",
     "build": "next build",
     "start": "next start",
+    "generate:assets": "node scripts/generate-social-images.cjs",
     "lint": "next lint"
   },
   "dependencies": {
