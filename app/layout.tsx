@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { DM_Sans, Outfit, Dancing_Script } from 'next/font/google'
+import { GoogleAnalytics } from '@next/third-parties/google'
 
 import './globals.css'
 
@@ -22,6 +23,7 @@ const SITE_URL = 'https://somoscandelaypicapica.com'
 const SITE_NAME = 'Somos Candela y Pica Pica'
 const SITE_DESCRIPTION =
   'Aprende a bailar salsa con la mejor comunidad. Clases para todos los niveles en nuestras 2 sucursales.'
+const GA_ID = 'G-4WSSTKFS49'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -69,7 +71,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${dmSans.variable} ${outfit.variable} ${dancingScript.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <GoogleAnalytics gaId={GA_ID} />
+        {children}
+      </body>
     </html>
   )
 }

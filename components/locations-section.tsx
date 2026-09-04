@@ -24,7 +24,9 @@ const locations = [
 
 export default function LocationsSection() {
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal()
-  const { containerRef: cardsRef, visibleItems } = useStaggerReveal(locations.length)
+  const { containerRef: cardsRef, visibleItems } = useStaggerReveal(locations.length, {
+    threshold: 0.1,
+  })
 
   return (
     <section id="sucursales" className="relative scroll-mt-24 overflow-hidden bg-card py-20 md:py-28">
@@ -52,63 +54,75 @@ export default function LocationsSection() {
         </div>
 
         {/* Location cards */}
-        <div ref={cardsRef} className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+        <div ref={cardsRef} className="flex flex-col gap-6">
           {locations.map((location, index) => (
             <div
               key={location.name}
-              className={`group relative flex flex-col overflow-hidden rounded-3xl border border-foreground/10 bg-background p-6 transition-all duration-500 ease-out hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/20 md:p-8 ${
+              className={`group grid overflow-hidden rounded-3xl border border-foreground/10 bg-background transition-all duration-500 ease-out hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/15 md:grid-cols-[1fr_minmax(320px,42%)] ${
                 visibleItems[index] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
             >
-              <div className="mb-6 flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 ring-1 ring-primary/20 transition-all group-hover:from-primary group-hover:to-secondary">
-                  <MapPin size={24} className="text-primary transition-colors group-hover:text-white" />
+              <div className="flex flex-col justify-center gap-5 p-6 md:p-10">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/15">
+                    <MapPin size={18} className="text-primary" />
+                  </span>
+                  <h3 className="font-dancing text-4xl text-foreground md:text-5xl">
+                    {location.name}
+                  </h3>
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-foreground">{location.name}</h3>
-              </div>
 
-              <div className="mb-6 flex flex-col gap-3.5">
-                <div className="flex items-start gap-3">
-                  <MapPin size={16} className="mt-0.5 flex-shrink-0 text-primary" />
-                  <p className="text-sm leading-relaxed text-muted-foreground">{location.address}</p>
+                <div className="flex flex-col gap-3 text-sm text-muted-foreground">
+                  <p className="flex items-start gap-2.5">
+                    <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
+                    {location.address}
+                  </p>
+                  <p className="flex items-start gap-2.5">
+                    <Clock size={15} className="mt-0.5 shrink-0 text-primary" />
+                    {location.hours}
+                  </p>
+                  <p className="flex items-start gap-2.5">
+                    <Phone size={15} className="mt-0.5 shrink-0 text-primary" />
+                    <a
+                      href={`tel:${location.phone.replace(/\s/g, "")}`}
+                      className="transition-colors hover:text-foreground"
+                    >
+                      {location.phone}
+                    </a>
+                  </p>
                 </div>
-                <div className="flex items-start gap-3">
-                  <Clock size={16} className="mt-0.5 flex-shrink-0 text-primary" />
-                  <p className="text-sm leading-relaxed text-muted-foreground">{location.hours}</p>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Phone size={16} className="mt-0.5 flex-shrink-0 text-primary" />
+
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={location.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-5 py-2.5 text-sm font-semibold text-primary transition-all hover:bg-primary hover:text-primary-foreground"
+                  >
+                    Como llegar
+                    <ExternalLink size={14} />
+                  </a>
                   <a
                     href={`tel:${location.phone.replace(/\s/g, "")}`}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-flex items-center gap-2 rounded-full border border-foreground/15 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-foreground/35"
                   >
-                    {location.phone}
+                    Llamar
                   </a>
                 </div>
               </div>
 
-              <div className="mt-auto">
-                <div className="h-52 overflow-hidden rounded-2xl border border-white/10 md:h-56">
-                  <iframe
-                    src={location.mapUrl}
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0, filter: "grayscale(20%) contrast(1.05)" }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title={`Mapa ${location.name}`}
-                  />
-                </div>
-                <a
-                  href={location.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-accent"
-                >
-                  Como llegar
-                  <ExternalLink size={14} />
-                </a>
+              <div className="relative min-h-[280px] md:min-h-0">
+                <iframe
+                  src={location.mapUrl}
+                  width="100%"
+                  height="100%"
+                  className="absolute inset-0 h-full w-full"
+                  style={{ border: 0, filter: "grayscale(20%) contrast(1.05)" }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title={`Mapa ${location.name}`}
+                />
               </div>
             </div>
           ))}

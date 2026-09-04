@@ -8,9 +8,9 @@ const navLinks = [
   { label: "Inicio", href: "#inicio" },
   { label: "Curso", href: "#curso" },
   { label: "Comunidad", href: "#comunidad" },
+  { label: "Reseñas", href: "#resenas" },
   { label: "Horarios", href: "#precios" },
   { label: "Sucursales", href: "#sucursales" },
-  { label: "Reseñas", href: "#resenas" },
 ]
 
 export default function Navbar() {

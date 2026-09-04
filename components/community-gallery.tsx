@@ -2,45 +2,23 @@
 
 import Image from "next/image"
 import { ArrowRight } from "lucide-react"
-import { useScrollReveal } from "@/hooks/use-scroll-reveal"
+import { useScrollReveal, useStaggerReveal } from "@/hooks/use-scroll-reveal"
 
 const photos = [
-  { src: "/images/community-1.webp", alt: "Clase grupal de salsa" },
-  { src: "/images/community-2.webp", alt: "Pareja bailando salsa" },
-  { src: "/images/community-3.webp", alt: "Amigos despues de clase" },
-  { src: "/images/community-4.webp", alt: "Instructor ensenando salsa" },
-  { src: "/images/community-5.webp", alt: "Noche social de salsa" },
-  { src: "/images/community-6.webp", alt: "Pasos de salsa en la pista" },
+  { src: "/images/community-7.webp", alt: "Pista llena durante la clase", span: "col-span-2 row-span-2" },
+  { src: "/images/community-1.webp", alt: "Noche social de salsa", span: "col-span-2" },
+  { src: "/images/community-3.webp", alt: "Amigos despues de clase", span: "" },
+  { src: "/images/community-4.webp", alt: "Instructor ensenando salsa", span: "" },
+  { src: "/images/community-5.webp", alt: "Pareja bailando salsa", span: "" },
+  { src: "/images/community-6.webp", alt: "Pasos de salsa en la pista", span: "" },
+  { src: "/images/community-2.webp", alt: "Rumba en la comunidad", span: "col-span-2" },
 ]
-
-const rotations = ["-rotate-2", "rotate-2", "-rotate-1", "rotate-3", "-rotate-2", "rotate-1"]
-
-function GalleryCard({ photo, i }: { photo: (typeof photos)[0]; i: number }) {
-  return (
-    <div
-      className={`group mx-3 flex-shrink-0 ${rotations[i % rotations.length]} transition-transform duration-300 hover:rotate-0`}
-    >
-      <div className="relative h-72 w-64 overflow-hidden rounded-2xl border border-foreground/10 bg-card shadow-xl shadow-black/15 md:h-96 md:w-80">
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          fill
-          sizes="(max-width: 768px) 256px, 320px"
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-        <p className="absolute bottom-3 left-4 right-4 translate-y-2 text-left text-sm font-semibold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-          {photo.alt}
-        </p>
-      </div>
-    </div>
-  )
-}
 
 export default function CommunityGallery() {
   const { ref: headerRef, isVisible: headerVisible } = useScrollReveal()
-  const { ref: row1Ref, isVisible: row1Visible } = useScrollReveal({ threshold: 0.05 })
-  const { ref: row2Ref, isVisible: row2Visible } = useScrollReveal({ threshold: 0.05 })
+  const { containerRef: gridRef, visibleItems } = useStaggerReveal(photos.length, {
+    threshold: 0.05,
+  })
   const { ref: taglineRef, isVisible: taglineVisible } = useScrollReveal()
 
   return (
@@ -70,38 +48,41 @@ export default function CommunityGallery() {
         </p>
       </div>
 
-      {/* Row 1 */}
+      {/* Mosaico de fotos */}
       <div
-        ref={row1Ref}
-        className={`relative mb-8 mask-fade-x transition-all duration-700 ease-out ${
-          row1Visible ? "opacity-100" : "opacity-0 translate-x-20"
-        }`}
+        ref={gridRef}
+        className="relative mx-auto grid max-w-7xl auto-rows-[170px] grid-cols-2 gap-3 px-4 md:auto-rows-[210px] md:grid-cols-4 md:gap-4"
       >
-        <div className="flex w-max animate-marquee">
-          {[...photos, ...photos].map((photo, i) => (
-            <GalleryCard key={`row1-${i}`} photo={photo} i={i} />
-          ))}
-        </div>
-      </div>
-
-      {/* Row 2 (reversed) */}
-      <div
-        ref={row2Ref}
-        className={`relative mask-fade-x transition-all duration-700 ease-out delay-200 ${
-          row2Visible ? "opacity-100" : "opacity-0 -translate-x-20"
-        }`}
-      >
-        <div className="flex w-max animate-marquee-slow">
-          {[...[...photos].reverse(), ...[...photos].reverse()].map((photo, i) => (
-            <GalleryCard key={`row2-${i}`} photo={photo} i={i} />
-          ))}
-        </div>
+        {photos.map((photo, i) => (
+          <div
+            key={photo.src}
+            className={`group relative overflow-hidden rounded-2xl border border-foreground/10 bg-card transition-all duration-700 ease-out hover:shadow-xl hover:shadow-black/15 ${
+              photo.span
+            } ${
+              visibleItems[i]
+                ? "opacity-100 translate-y-0 scale-100"
+                : "opacity-0 translate-y-6 scale-95"
+            }`}
+          >
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes="(max-width: 768px) 50vw, 25vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            <p className="absolute bottom-3 left-4 right-4 translate-y-2 text-left text-sm font-semibold text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              {photo.alt}
+            </p>
+          </div>
+        ))}
       </div>
 
       {/* Tagline */}
       <div
         ref={taglineRef}
-        className={`relative mx-auto mt-14 max-w-7xl px-4 text-center transition-all duration-700 ease-out delay-300 ${
+        className={`relative mx-auto mt-14 max-w-7xl px-4 text-center transition-all duration-700 ease-out delay-200 ${
           taglineVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
         }`}
       >

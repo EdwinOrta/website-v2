@@ -96,22 +96,93 @@ export default function CourseSection() {
             </div>
           </div>
 
-          {/* Reason cards */}
-          <div ref={cardsRef} className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {reasons.map((reason, index) => (
-              <div
-                key={reason.title}
-                className={`group rounded-2xl border border-white/10 bg-card p-6 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 ${
-                  visibleItems[index] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                }`}
-              >
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 ring-1 ring-primary/20 transition-all group-hover:from-primary group-hover:to-secondary">
-                  <reason.icon className="text-primary transition-colors group-hover:text-white" size={22} />
+          {/* Razones */}
+          <div ref={cardsRef} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {reasons.map((reason, index) => {
+              const green = index === 1
+              return (
+                <div
+                  key={reason.title}
+                  className={`rounded-2xl border p-6 transition-all duration-500 ease-out hover:-translate-y-1 ${
+                    green
+                      ? "border-primary bg-primary shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30"
+                      : "border-foreground/10 bg-card hover:border-accent/50 hover:shadow-xl hover:shadow-accent/10"
+                  } ${
+                    visibleItems[index] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                  }`}
+                >
+                  {index === 0 && (
+                    <div className="mb-4 flex h-7 items-end gap-1">
+                      <span className="h-7 w-1.5 origin-bottom animate-equalize rounded-full bg-primary" />
+                      <span className="h-7 w-1.5 origin-bottom animate-equalize rounded-full bg-accent [animation-delay:0.25s]" />
+                      <span className="h-7 w-1.5 origin-bottom animate-equalize rounded-full bg-secondary [animation-delay:0.5s]" />
+                      <span className="h-7 w-1.5 origin-bottom animate-equalize rounded-full bg-primary/50 [animation-delay:0.75s]" />
+                    </div>
+                  )}
+                  {index === 1 && (
+                    <div className="mb-4 flex -space-x-2.5">
+                      {["G", "F", "A", "M", "K"].map((letter) => (
+                        <span
+                          key={letter}
+                          className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary bg-card text-[10px] font-bold text-foreground"
+                        >
+                          {letter}
+                        </span>
+                      ))}
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary bg-accent text-[10px] font-bold text-foreground">
+                        +1
+                      </span>
+                    </div>
+                  )}
+                  {index === 2 && (
+                    <div className="mb-4 space-y-2">
+                      {[
+                        { label: "Principiante", fill: "w-1/3", color: "bg-accent" },
+                        { label: "Intermedio", fill: "w-2/3", color: "bg-secondary" },
+                        { label: "Avanzado", fill: "w-full", color: "bg-primary" },
+                      ].map((level) => (
+                        <div key={level.label} className="flex items-center gap-2.5">
+                          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-foreground/10">
+                            <div className={`h-full rounded-full ${level.fill} ${level.color}`} />
+                          </div>
+                          <span className="w-20 text-right text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                            {level.label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {index === 3 && (
+                    <div className="mb-4 flex items-center gap-3">
+                      <span className="font-serif text-4xl font-bold text-foreground">5.0</span>
+                      <div className="flex gap-0.5">
+                        {Array.from({ length: 5 }).map((_, s) => (
+                          <Star key={s} size={16} className="fill-accent text-accent" />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  <h3
+                    className={`flex items-center gap-2 text-base font-bold ${
+                      green ? "text-white" : "text-foreground"
+                    }`}
+                  >
+                    <reason.icon
+                      size={16}
+                      className={green || index === 3 ? "text-accent" : "text-primary"}
+                    />
+                    {reason.title}
+                  </h3>
+                  <p
+                    className={`mt-2 text-sm leading-relaxed ${
+                      green ? "text-white/80" : "text-muted-foreground"
+                    }`}
+                  >
+                    {reason.description}
+                  </p>
                 </div>
-                <h3 className="mb-2 text-lg font-bold text-foreground">{reason.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{reason.description}</p>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>

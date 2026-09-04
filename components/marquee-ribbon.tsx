@@ -6,7 +6,7 @@ const words = [
   "Fiesta",
   "Ritmo",
   "Comunidad",
-  "Papel Picado",
+  "Celebración",
   "Buen Vibra",
   "¡A la Rumba!",
 ]

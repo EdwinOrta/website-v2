@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react"
 
-const PROMO_ACTIVE = true
+const PROMO_ACTIVE = false
 const PROMO_END_DATE = new Date("2026-08-30T23:59:59")
 
 function getTimeRemaining(endDate: Date) {

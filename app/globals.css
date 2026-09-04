@@ -172,6 +172,15 @@
   animation: sway 9.5s ease-in-out infinite reverse;
 }
 
+@keyframes equalize {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-equalize {
+  animation: equalize 1s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-marquee-slow,
@@ -181,7 +190,8 @@
   .animate-shimmer,
   .animate-pulse-glow,
   .animate-sway,
-  .animate-sway-slow {
+  .animate-sway-slow,
+  .animate-equalize {
     animation: none !important;
   }
 }
