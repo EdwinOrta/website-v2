@@ -38,7 +38,7 @@ export default function Footer() {
             <a href="/" className="flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/30">
                 <Image
-                  src="/logo.webp"
+                  src="/logo.webp?v=2"
                   alt="Somos Candela y Pica Pica"
                   width={60}
                   height={60}

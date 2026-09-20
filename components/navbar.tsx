@@ -58,7 +58,7 @@ export default function Navbar() {
                 }`}
               >
                 <Image
-                  src="/logo.webp"
+                  src="/logo.webp?v=2"
                   alt="Somos Candela y Pica Pica"
                   width={60}
                   height={60}
@@ -133,7 +133,7 @@ export default function Navbar() {
           <a href="#inicio" onClick={() => setIsOpen(false)} className="flex items-center gap-2.5">
             <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-card ring-1 ring-foreground/15">
               <Image
-                src="/logo.webp"
+                src="/logo.webp?v=2"
                 alt="Somos Candela y Pica Pica"
                 width={60}
                 height={60}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu pago · Somos Candela y Pica Pica</title>
+  <meta name="description" content="Estamos procesando tu pago para apartar tu lugar en el taller de salsa." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=DM+Sans:wght@400;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --background: hsl(40 65% 95%);
+      --foreground: hsl(15 40% 13%);
+      --primary: hsl(355 75% 48%);
+      --secondary: hsl(43 85% 42%);
+      --accent: hsl(35 90% 48%);
+      --muted: hsl(20 15% 38%);
+      --card: hsl(40 80% 99%);
+      --border: hsl(36 45% 84%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px 32px;
+      text-align: center;
+      box-shadow: 0 24px 60px -24px hsl(15 40% 13% / 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+    }
+    .badge {
+      width: 88px; height: 88px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: hsl(355 75% 48% / 0.12);
+    }
+    .badge svg { width: 44px; height: 44px; }
+    h1 { font-family: Outfit, sans-serif; font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
+    h1 .script { font-family: "Dancing Script", cursive; font-size: 2.6rem; color: var(--primary); display: block; }
+    p.lead { margin: 14px 0 8px; color: var(--muted); font-size: 0.98rem; line-height: 1.7; }
+    .note {
+      margin-top: 20px;
+      background: var(--background);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .actions { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 999px; padding: 14px 28px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; transition: filter 0.2s ease;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px -10px hsl(355 75% 48% / 0.5); }
+    .btn-ghost { border: 1px solid var(--border); color: var(--foreground); }
+    .wa { margin-top: 18px; font-size: 0.85rem; color: var(--secondary); font-weight: 600; }
+    .wa a { color: var(--secondary); font-weight: 700; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- APROBADO -->
+    <div id="approved">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="hsl(355 75% 48%)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h1>¡Pago confirmado! <span class="script">te esperamos en la pista</span></h1>
+      <p class="lead">Tu lugar está apartado. En unos minutos recibirás en tu <strong>correo</strong> el comprobante de pago con todos los datos de tu taller.</p>
+      <div class="note">Si no ves el correo en un par de minutos, revisa la carpeta de spam. Si no llega, escríbenos y te lo reenviamos.</div>
+    </div>
+
+    <!-- PENDIENTE -->
+    <div id="pending" class="hidden">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="hsl(43 85% 42%)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h1>Pago en proceso <span class="script">casi listo</span></h1>
+      <p class="lead">Tu pago está pendiente de confirmación (pasa con algunos métodos de pago). En cuanto se apruebe, te enviamos el <strong>comprobante por correo</strong> y tu lugar queda confirmado.</p>
+      <div class="note">No necesitas hacer nada más: solo espera la confirmación en tu correo.</div>
+    </div>
+
+    <!-- FALLO -->
+    <div id="failure" class="hidden">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="hsl(20 15% 45%)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+      </div>
+      <h1>El pago no se completó <span class="script">sin estrés</span></h1>
+      <p class="lead">No se debió nada en tu tarjeta. Puedes intentar de nuevo o apartar tu lugar por WhatsApp y te ayudamos como antes.</p>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="/#precios">Ver horarios y precios</a>
+      <a class="btn btn-ghost" href="/">Volver al inicio</a>
+    </div>
+    <p class="wa">¿Dudas? Escríbenos: <a href="https://wa.me/525579388566" target="_blank" rel="noopener noreferrer">WhatsApp +52 55 7938 8566</a></p>
+  </main>
+
+  <script>
+    // Mercado Pago redirige con ?estado=approved|pending|failure (back_urls)
+    (function () {
+      var estado = new URLSearchParams(location.search).get("estado");
+      var vistas = { approved: "approved", pending: "pending", failure: "failure" };
+      var id = vistas[estado] || "approved";
+      for (var key in vistas) {
+        document.getElementById(key).classList.toggle("hidden", key !== id);
+      }
+      document.title =
+        id === "approved" ? "¡Pago confirmado! · Somos Candela y Pica Pica"
+        : id === "pending" ? "Pago en proceso · Somos Candela y Pica Pica"
+        : "Pago no completado · Somos Candela y Pica Pica";
+    })();
+  </script>
+
+</body>
+</html>

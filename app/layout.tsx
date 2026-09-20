@@ -32,8 +32,8 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
-      { url: '/logo.webp', type: 'image/webp' },
+      { url: '/favicon.ico?v=2', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/logo.webp?v=2', type: 'image/webp' },
     ],
     apple: '/apple-touch-icon.png',
   },

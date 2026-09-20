@@ -54,9 +54,6 @@ export default function HeroBanner() {
           </div>
 
           <h1 className="font-serif text-4xl font-bold leading-[1.05] text-balance sm:text-5xl lg:text-7xl">
-            <span className="mb-3 block font-sans text-[11px] font-bold uppercase tracking-[0.35em] text-background/70 md:mb-4 md:text-sm">
-              Escuela de Baile en CDMX
-            </span>
             <span className="text-background">Somos Candela</span>
             <br />
             <span className="font-dancing text-5xl sm:text-6xl lg:text-8xl bg-gradient-to-r from-[hsl(355,95%,70%)] via-[hsl(20,95%,62%)] to-[hsl(45,100%,60%)] bg-clip-text text-transparent">
