@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "generate:assets": "node scripts/generate-social-images.cjs",
+    "validate:seo": "node scripts/validate-ldjson.cjs",
     "lint": "next lint"
   },
   "dependencies": {
@@ -66,6 +67,7 @@
     "@types/node": "^22",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "ffmpeg-static": "^5.3.0",
     "postcss": "^8.5",
     "tailwindcss": "^3.4.17",
     "typescript": "5.7.3"

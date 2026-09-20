@@ -1,6 +1,5 @@
 import Navbar from "@/components/navbar"
 import HeroBanner from "@/components/hero-banner"
-import MarqueeRibbon from "@/components/marquee-ribbon"
 import PromoBanner from "@/components/promo-banner"
 import CourseSection from "@/components/course-section"
 import HowItWorks from "@/components/how-it-works"
@@ -18,15 +17,14 @@ export default function Page() {
     <main>
       <Navbar />
       <HeroBanner />
-      <MarqueeRibbon />
       <PromoBanner />
       <CourseSection />
       <HowItWorks />
       <CommunityGallery />
-      <ReviewsSection />
       <PricingSection />
       <BankDetails />
       <LocationsSection />
+      <ReviewsSection />
       <FaqSection />
       <FinalCta />
       <Footer />

@@ -13,19 +13,19 @@ const steps: {
   {
     title: "Elige tu horario",
     description:
-      "Cuatro talleres por semana entre Mixcoac y Azcapotzalco: sabados, domingos y dias de semana.",
+      "Cuatro talleres por semana entre Mixcoac y Azcapotzalco: sábados, domingos y días de semana.",
     theme: "primary",
   },
   {
     title: "Aparta tu lugar",
     description:
-      "Paga como prefieras: en Oxxo, por transferencia bancaria, con tarjeta de credito o directo en sucursal.",
+      "Paga como prefieras: en Oxxo, por transferencia bancaria, con tarjeta de crédito o directo en sucursal.",
     theme: "secondary",
   },
   {
     title: "Y a bailar",
     description:
-      "No necesitas pareja ni experiencia previa, y no hay limite de edad. Solo trae buen animo y calzado comodo.",
+      "No necesitas pareja ni experiencia previa, y no hay límite de edad. Solo trae buen ánimo y calzado cómodo.",
     theme: "accent",
   },
 ]
@@ -75,7 +75,7 @@ export default function HowItWorks() {
             </span>
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">
-            Sin audiciones, sin nivel minimo y sin pareja. Llegas, conoces gente y sales bailando.
+            Sin audiciones, sin nivel mínimo y sin pareja. Llegas, conoces gente y sales bailando.
           </p>
           <a
             href="https://wa.me/525579388566"

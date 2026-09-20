@@ -8,7 +8,7 @@ const reviews = [
     name: "Gabriela V.",
     time: "hace 3 meses",
     rating: 5,
-    text: "Increible!! Desde que empecé a tomar clases, bailo sin miedo y me siento muchisimo mejor. Mis profesores son increíbles y siempre te motivan a salir de tu zona de confort",
+    text: "¡Increíble!! Desde que empecé a tomar clases, bailo sin miedo y me siento muchísimo mejor. Mis profesores son increíbles y siempre te motivan a salir de tu zona de confort",
   },
   {
     name: "Fernando S.",
@@ -20,13 +20,13 @@ const reviews = [
     name: "Ana P.",
     time: "hace 1 semana",
     rating: 5,
-    text: "Me encanta! Los profesores son muy profesionales, siempre hay ambiente divertido y la calidad de la enseñanza es excelente",
+    text: "¡Me encanta! Los profesores son muy profesionales, siempre hay ambiente divertido y la calidad de la enseñanza es excelente",
   },
   {
     name: "Mauricio L.",
     time: "hace 2 semanas",
     rating: 5,
-    text: "Me encanta, la mejor escuela de baile! El ambiente siempre es divertido y los profesores son muy pacientes y didácticos. ¡100% recomendados!",
+    text: "¡Me encanta, la mejor escuela de baile! El ambiente siempre es divertido y los profesores son muy pacientes y didácticos. ¡100% recomendados!",
   },
   {
     name: "Karina M.",
@@ -43,7 +43,7 @@ const reviews = [
 ]
 
 const chipColors = [
-  "bg-accent text-[hsl(160,40%,15%)]",
+  "bg-accent text-white",
   "bg-secondary text-white",
   "bg-primary text-white",
 ]
@@ -57,11 +57,17 @@ function initials(name: string) {
     .join("")
 }
 
-function Stars({ size = 14 }: { size?: number }) {
+function Stars({
+  size = 14,
+  color = "fill-amber-400 text-amber-400",
+}: {
+  size?: number
+  color?: string
+}) {
   return (
     <div className="flex gap-0.5">
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} size={size} className="fill-accent text-accent" />
+        <Star key={i} size={size} className={color} />
       ))}
     </div>
   )
@@ -100,7 +106,7 @@ export default function ReviewsSection() {
             </span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
-            Historias reales de personas que transformaron su vida a traves del baile.
+            Historias reales de personas que transformaron su vida a través del baile.
           </p>
         </div>
 
@@ -123,7 +129,7 @@ export default function ReviewsSection() {
             <div className="relative flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
                 <span className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/70">
-                  <Star size={12} className="fill-accent text-accent" />
+                  <Star size={12} className="fill-amber-400 text-amber-400" />
                   Reseña destacada
                 </span>
                 <p className="text-lg leading-relaxed text-foreground/85 md:text-xl">
@@ -159,11 +165,11 @@ export default function ReviewsSection() {
                 <span
                   className={`absolute inset-x-0 top-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100 ${
                     accentCard
-                      ? "bg-accent"
+                      ? "bg-white/60"
                       : "bg-gradient-to-r from-primary via-accent to-secondary"
                   }`}
                 />
-                <Stars />
+                <Stars color={accentCard ? "fill-white text-white" : "fill-amber-400 text-amber-400"} />
                 <p
                   className={`mt-4 flex-1 text-sm leading-relaxed ${
                     accentCard ? "text-white/85" : "text-foreground/75"

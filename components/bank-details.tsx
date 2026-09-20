@@ -12,7 +12,7 @@ const bankData = [
 ]
 
 const steps = [
-  "Paga por el medio que prefieras: Oxxo, transferencia, tarjeta de credito o directo en sucursal.",
+  "Paga por el medio que prefieras: Oxxo, transferencia, tarjeta de crédito o directo en sucursal.",
   "Si eliges transferencia, usa la cuenta oficial de la escuela que aparece al lado.",
   "Envía tu comprobante por WhatsApp y tu lugar queda confirmado. Nos vemos en la pista.",
 ]
@@ -66,7 +66,7 @@ export default function BankDetails() {
             </h3>
             <div className="mt-8 flex flex-col gap-5">
               {steps.map((step, i) => (
-                <div key={i} className="flex gap-4">
+                <div key={i} className="flex items-center gap-4">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-primary/40 font-serif text-sm font-bold text-primary">
                     {i + 1}
                   </span>

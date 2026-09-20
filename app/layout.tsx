@@ -19,27 +19,28 @@ const dancingScript = Dancing_Script({
   subsets: ["latin"],
 });
 
-const SITE_URL = 'https://somoscandelaypicapica.com'
+const SITE_URL = 'https://somoscandelaypicapica.mx'
 const SITE_NAME = 'Somos Candela y Pica Pica'
+const SITE_TITLE = `Clases de Salsa en CDMX | ${SITE_NAME}`
 const SITE_DESCRIPTION =
-  'Aprende a bailar salsa con la mejor comunidad. Clases para todos los niveles en nuestras 2 sucursales.'
+  'Aprende a bailar salsa en CDMX. Clases para todos los niveles, con o sin pareja, en Mixcoac y Azcapotzalco.'
 const GA_ID = 'G-4WSSTKFS49'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `${SITE_NAME} | Escuela de Baile`,
+  title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   icons: {
-    icon: [{ url: '/logo.webp', type: 'image/webp' }],
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/logo.webp', type: 'image/webp' },
+    ],
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
     type: 'website',
     locale: 'es_MX',
-    url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} | Escuela de Baile`,
-    description: SITE_DESCRIPTION,
     images: [
       {
         url: '/og-image.jpg',
@@ -51,14 +52,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE_NAME} | Escuela de Baile`,
-    description: SITE_DESCRIPTION,
     images: ['/og-image.jpg'],
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#006847',
+  themeColor: '#d62e1f',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -70,8 +69,18 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={`${dmSans.variable} ${outfit.variable} ${dancingScript.variable}`}>
+    <html
+      lang="es-MX"
+      className={`no-js ${dmSans.variable} ${outfit.variable} ${dancingScript.variable}`}
+    >
       <body className="font-sans antialiased">
+        {/* Quitar "no-js" apenas exista JS: si no se ejecuta (JS bloqueado o
+            deshabilitado), el CSS muestra todo el contenido sin animaciones. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.remove('no-js');",
+          }}
+        />
         <GoogleAnalytics gaId={GA_ID} />
         {children}
       </body>

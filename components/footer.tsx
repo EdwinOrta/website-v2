@@ -24,7 +24,7 @@ export default function Footer() {
   const { ref, isVisible } = useScrollReveal({ threshold: 0.1 })
 
   return (
-    <footer className="bg-[hsl(160,35%,12%)]">
+    <footer className="bg-[hsl(15,35%,10%)]">
       <div className="h-1 bg-gradient-to-r from-primary via-accent to-secondary" />
       <div
         ref={ref}
@@ -35,13 +35,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.2fr_1fr]">
           {/* Brand */}
           <div>
-            <a href="#inicio" className="flex items-center gap-3">
+            <a href="/" className="flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/30">
                 <Image
                   src="/logo.webp"
                   alt="Somos Candela y Pica Pica"
                   width={60}
-                  height={62}
+                  height={60}
                   className="h-full w-full object-contain"
                 />
               </div>
@@ -53,7 +53,7 @@ export default function Footer() {
               </span>
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[hsl(38,25%,78%)]">
-              La escuela de baile donde el ritmo, la comunidad y la pasion se encuentran. Ven y
+              La escuela de baile donde el ritmo, la comunidad y la pasión se encuentran. Ven y
               siente la salsa.
             </p>
             <div className="mt-6 flex gap-3">
@@ -63,7 +63,7 @@ export default function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[hsl(38,25%,80%)] transition-all hover:border-accent hover:bg-accent hover:text-[hsl(160,35%,12%)]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[hsl(38,25%,80%)] transition-all hover:border-accent hover:bg-accent hover:text-[hsl(15,35%,10%)]"
                   aria-label={s.label}
                 >
                   <s.icon size={17} />
@@ -74,9 +74,9 @@ export default function Footer() {
 
           {/* Links */}
           <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-[hsl(38,50%,96%)]">
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-[hsl(38,50%,96%)]">
               Enlaces
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-2.5">
               {links.map((l) => (
                 <li key={l.href}>
@@ -93,9 +93,9 @@ export default function Footer() {
 
           {/* Locations */}
           <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-[hsl(38,50%,96%)]">
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-[hsl(38,50%,96%)]">
               Sucursales
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-4 text-sm text-[hsl(38,25%,78%)]">
               <li>
                 <p className="font-semibold text-[hsl(38,50%,96%)]">Mixcoac</p>
@@ -110,9 +110,9 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-[hsl(38,50%,96%)]">
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-[hsl(38,50%,96%)]">
               Contacto
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-3 text-sm text-[hsl(38,25%,78%)]">
               <li>
                 <a

@@ -1,9 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
-
-const PROMO_ACTIVE = false
-const PROMO_END_DATE = new Date("2026-08-30T23:59:59")
+import { PROMO_ACTIVE, PROMO_END_DATE } from "@/lib/promo"
 
 function getTimeRemaining(endDate: Date) {
   const now = new Date()
@@ -92,7 +90,7 @@ export default function PromoBanner() {
         id="promo"
         className={`
           sticky top-16 z-40 overflow-hidden
-          bg-gradient-to-r from-[hsl(158,72%,20%)] via-primary to-[hsl(150,64%,32%)]
+          bg-gradient-to-r from-[hsl(355,78%,26%)] via-primary to-[hsl(40,85%,40%)]
           transition-[height,box-shadow] duration-300 ease-out
           ${mounted ? "animate-slide-down" : "opacity-0 -translate-y-full"}
           ${isSticky ? "h-12 shadow-lg shadow-black/40" : "h-[160px] md:h-[112px]"}

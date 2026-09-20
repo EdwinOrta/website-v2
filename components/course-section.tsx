@@ -1,14 +1,14 @@
 "use client"
 
-import { Music, Users, Heart, Star, Sparkles } from "lucide-react"
+import { Users, Heart, Star, Sparkles } from "lucide-react"
 import Image from "next/image"
 import { useScrollReveal, useStaggerReveal } from "@/hooks/use-scroll-reveal"
 
 const reasons = [
   {
-    icon: Music,
-    title: "Ritmo Auténtico",
-    description: "Aprende de instructores con años de experiencia en salsa y demás ritmos latinos.",
+    icon: Sparkles,
+    title: "Estilo Original",
+    description: "Aprende con Maestros realmente estudiados, y con una larga trayectoria artística.",
   },
   {
     icon: Users,
@@ -56,8 +56,7 @@ export default function CourseSection() {
             </span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed">
-            Desde cero, hasta donde quieras llegar. Aprende a bailar de forma rapida y divertida,
-            y no te vuelvas a sentar.
+            Desde CERO A LA PISTA. Aprende a bailar de forma rápida y divertida, con dinámicas que te harán transformar tu manera de ver y sentir el baile.
           </p>
         </div>
 
@@ -82,13 +81,13 @@ export default function CourseSection() {
             </div>
 
             {/* Floating badge bottom right */}
-            <div className="absolute -bottom-6 -right-2 md:-right-6 animate-float rounded-2xl border border-foreground/10 bg-card/95 px-5 py-3.5 shadow-xl shadow-black/20 backdrop-blur-md">
+            <div className="absolute -bottom-6 -right-2 md:-right-6 rounded-2xl border border-foreground/10 bg-card/95 px-5 py-3.5 shadow-xl shadow-black/20 backdrop-blur-md">
               <p className="font-dancing text-2xl leading-none text-foreground">Desde cero</p>
               <p className="mt-1 text-xs text-muted-foreground">hasta donde quieras llegar</p>
             </div>
 
             {/* Floating badge top left */}
-            <div className="absolute -top-5 -left-2 md:-left-5 animate-float-delay flex items-center gap-2 rounded-full border border-foreground/10 bg-card/95 px-4 py-2.5 shadow-xl shadow-black/20 backdrop-blur-md">
+            <div className="absolute -top-5 -left-2 md:-left-5 flex items-center gap-2 rounded-full border border-foreground/10 bg-card/95 px-4 py-2.5 shadow-xl shadow-black/20 backdrop-blur-md">
               <Sparkles size={15} className="text-accent" />
               <p className="font-dancing text-lg leading-none bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                 ¡A la rumba!
@@ -113,10 +112,10 @@ export default function CourseSection() {
                 >
                   {index === 0 && (
                     <div className="mb-4 flex h-7 items-end gap-1">
-                      <span className="h-7 w-1.5 origin-bottom animate-equalize rounded-full bg-primary" />
-                      <span className="h-7 w-1.5 origin-bottom animate-equalize rounded-full bg-accent [animation-delay:0.25s]" />
-                      <span className="h-7 w-1.5 origin-bottom animate-equalize rounded-full bg-secondary [animation-delay:0.5s]" />
-                      <span className="h-7 w-1.5 origin-bottom animate-equalize rounded-full bg-primary/50 [animation-delay:0.75s]" />
+                      <span className="h-4 w-1.5 rounded-full bg-primary" />
+                      <span className="h-7 w-1.5 rounded-full bg-accent" />
+                      <span className="h-5 w-1.5 rounded-full bg-secondary" />
+                      <span className="h-3 w-1.5 rounded-full bg-primary/50" />
                     </div>
                   )}
                   {index === 1 && (
@@ -157,7 +156,7 @@ export default function CourseSection() {
                       <span className="font-serif text-4xl font-bold text-foreground">5.0</span>
                       <div className="flex gap-0.5">
                         {Array.from({ length: 5 }).map((_, s) => (
-                          <Star key={s} size={16} className="fill-accent text-accent" />
+                          <Star key={s} size={16} className="fill-amber-400 text-amber-400" />
                         ))}
                       </div>
                     </div>

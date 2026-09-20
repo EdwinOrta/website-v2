@@ -5,25 +5,31 @@ import { ChevronDown, MessageCircle } from "lucide-react"
 import { useScrollReveal, useStaggerReveal } from "@/hooks/use-scroll-reveal"
 
 const faqs = [
-  { question: 'Necesito llevar pareja?', answer: 'No es necesario llevar pareja' },
-  { question: 'Con quien bailo si voy sol@?', answer: 'Es una clase grupal, habrá mas personas con quien bailar' },
-  { question: 'Hay limite de edad para las clases?', answer: 'No hay limite de edad' },
-  { question: 'A partir de que edad se puede asistir a las clases?', answer: 'A partir de los 12 años' },
+  { question: '¿Necesito llevar pareja?', answer: 'No, no es necesario llevar pareja. Nuestras clases están diseñadas para que tod@s puedan bailar por igual.' },
   {
-    question: 'Si no puedo ir a una clase se recorre?',
-    answer:
-      'No, en caso de no poder asistir debe informarse con anticipación para ver si hay posibilidad de reponerse en otro horario o sucursal, ya que normalmente no se reponen las clases.',
+    question: '¿Con quién bailo si voy solo/a?',
+    answer: 'Es una clase grupal, no todos van en pareja. La mayoría de l@s alumn@s van sol@s, lo que hace que la clase sea muy dinámica.',
   },
-  { question: 'Puedo alternar mis horarios?', answer: 'No, son horarios fijos' },
+  { question: '¿Hay límite de edad para las clases?', answer: 'No hay limites de edad, siempre y cuando haya la mejor actitud.' },
   {
-    question: 'Dan clase muestra?',
-    answer:
-      'No damos clase muestra, pero con gusto te podemos recibir en nuestras instalaciones para que observes y te resolvemos cualquier duda o inquietud que se presente',
+    question: '¿A partir de qué edad se puede asistir a las clases?',
+    answer: 'A partir de los 12 años con su representante.',
   },
   {
-    question: 'Realizan reembolsos?',
+    question: '¿Si no puedo ir a una clase se recorre?',
     answer:
-      'No, una vez realizado el pago no se realizaran reembolsos bajo ningun concepto, lo que se puede hacer es cambiar el horario de las clases.',
+      'No se pueden recorrer las clases, se perdería la continuidad. Lo más recomendable es reponer en otro horario sin costo alguno.',
+  },
+  { question: '¿Puedo alternar mis horarios?', answer: 'No, son horarios fijos.' },
+  {
+    question: '¿Dan clase muestra?',
+    answer:
+      'En nuestras instalaciones para que conozcas el lugar y observes nuestras dinámicas.',
+  },
+  {
+    question: '¿Realizan reembolsos?',
+    answer:
+      'No, una vez realizado el pago no se realizarán reembolsos bajo ningún concepto, lo que se puede hacer es cambiar el horario de las clases.',
   },
 ]
 

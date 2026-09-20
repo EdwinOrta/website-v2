@@ -3,11 +3,22 @@
 import { MapPin, Clock, Phone, ExternalLink } from "lucide-react"
 import { useScrollReveal, useStaggerReveal } from "@/hooks/use-scroll-reveal"
 
-const locations = [
+interface LocationInfo {
+  name: string
+  address: string
+  hours: string
+  monthlyHours?: string
+  phone: string
+  mapUrl: string
+}
+
+const locations: LocationInfo[] = [
   {
     name: "Mixcoac",
     address: "Av. Revolución 918, Sta. Cruz Atoyac, C.P. 03310, CDMX, México.",
-    hours: "Sábados 4:00-8:00 PM · Miércoles 6:00-10:00 PM · Domingos 1:30-5:30 PM",
+    hours: "Talleres: Lun a Jue 8:00-9:30 PM · Sáb 12:00-2:00 PM · Dom 11:00 AM-1:00 PM",
+    monthlyHours:
+      "Planes mensuales: Lun y Mié 7:00-8:00 y 9:30-10:30 PM · Vie 7:00-8:00 PM · Sáb 12:00-1:30 PM · Dom 12:30-2:00 y 1:00-2:00 PM",
     phone: "55 7938 8566",
     mapUrl:
       "https://maps.google.com/maps?q=Av.%20Revoluci%C3%B3n%20918%2C%20Santa%20Cruz%20Atoyac%2C%20Mexico%20City&output=embed",
@@ -15,7 +26,7 @@ const locations = [
   {
     name: "Azcapotzalco",
     address: "Calle Castilla Ote. 69B, San Rafael, C.P. 02900, CDMX, México.",
-    hours: "Domingos 1:30-5:30 PM",
+    hours: "Talleres: Martes y Jueves 8:00-9:30 PM",
     phone: "55 7938 8566",
     mapUrl:
       "https://maps.google.com/maps?q=Calle%20Castilla%20Ote.%2069B%2C%20San%20Rafael%2C%20Mexico%20City&output=embed",
@@ -81,6 +92,12 @@ export default function LocationsSection() {
                     <Clock size={15} className="mt-0.5 shrink-0 text-primary" />
                     {location.hours}
                   </p>
+                  {location.monthlyHours && (
+                    <p className="flex items-start gap-2.5">
+                      <Clock size={15} className="mt-0.5 shrink-0 text-primary" />
+                      {location.monthlyHours}
+                    </p>
+                  )}
                   <p className="flex items-start gap-2.5">
                     <Phone size={15} className="mt-0.5 shrink-0 text-primary" />
                     <a

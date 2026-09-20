@@ -7,8 +7,8 @@ import { useScrollReveal, useStaggerReveal } from "@/hooks/use-scroll-reveal"
 const photos = [
   { src: "/images/community-7.webp", alt: "Pista llena durante la clase", span: "col-span-2 row-span-2" },
   { src: "/images/community-1.webp", alt: "Noche social de salsa", span: "col-span-2" },
-  { src: "/images/community-3.webp", alt: "Amigos despues de clase", span: "" },
-  { src: "/images/community-4.webp", alt: "Instructor ensenando salsa", span: "" },
+  { src: "/images/community-3.webp", alt: "Amigos después de clase", span: "" },
+  { src: "/images/community-4.webp", alt: "Instructor enseñando salsa", span: "" },
   { src: "/images/community-5.webp", alt: "Pareja bailando salsa", span: "" },
   { src: "/images/community-6.webp", alt: "Pasos de salsa en la pista", span: "" },
   { src: "/images/community-2.webp", alt: "Rumba en la comunidad", span: "col-span-2" },
@@ -39,12 +39,11 @@ export default function CommunityGallery() {
         <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl font-bold text-foreground text-balance">
           {" "}
           <span className="font-dancing text-4xl md:text-6xl lg:text-7xl bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-            La Rumba
+            Somos Candela
           </span>{" "}
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed">
-          Cada semana, cientos de personas convierten sus dias de la semana y sus fines de semana
-          en pura fiesta. Asi se vive una clase en Somos Candela y Pica Pica.
+         Cada semana, ciento de personas se dan cita, para sus clases, terminando las mismas como un gran social, donde ponemos en practica lo que vamos aprendiendo. 
         </p>
       </div>
 
