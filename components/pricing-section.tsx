@@ -1,8 +1,10 @@
 "use client"
 
-import { Calendar, MapPin, MessageCircle, Sparkles } from "lucide-react"
+import { useState } from "react"
+import { Calendar, CreditCard, MapPin, MessageCircle, Sparkles } from "lucide-react"
 import { useScrollReveal, useStaggerReveal } from "@/hooks/use-scroll-reveal"
 import { PROMO_DISCOUNT, isPromoActive } from "@/lib/promo"
+import PaymentForm from "@/components/payment-form"
 
 interface PriceTier {
   label: string
@@ -15,13 +17,23 @@ interface ScheduleRow {
   time: string
   location?: string
   startDate?: string
+  /** Identificador para compra en línea. Debe coincidir con CATALOG en functions/index.ts */
+  productId?: string
   prices: PriceTier[]
+  /** Sucursal de la fila: "Mixcoac" / "Azcapotzalco". */
+  branch?: string
+  /** Subgrupo dentro de una tarjeta (ej. día de la semana: "Lunes y Miércoles"). */
+  group?: string
+  /** Etiqueta de precio del subgrupo (ej. "Costo mensual"). */
+  groupPriceLabel?: string
 }
 
 interface Program {
   id: string
   isNew?: boolean
   location?: string
+  /** Si es true, la promo del 50% no aplica a este programa (ej. plan en pareja). */
+  noPromo?: boolean
   title: string
   subtitle: string
   description: string
@@ -37,75 +49,103 @@ const TALLER_PRICES: PriceTier[] = [
 const programs: Program[] = [
   {
     id: "talleres",
-    title: "Talleres de 5 Semanas",
-    subtitle: "Solo o en pareja",
+    isNew: true,
+    title: "Talleres para Principiantes",
+    subtitle: "Desde cero, solo o en pareja",
     description:
-      "Talleres de 5 semanas para principiantes, solo o en pareja. Cuatro horarios para que elijas el que mejor te quede.",
-    priceLabel: "Por taller",
+      "Empieza desde cero, sin experiencia previa. Planes mensuales con clases súper dinámicas, solo o en pareja, en Mixcoac y Azcapotzalco: elige el horario que mejor te quede.",
+    priceLabel: "Costo mensual",
     rows: [
+      // Mixcoac (ordenados por fecha de inicio: de la más cercana a la más lejana)
       {
         days: "Sábados",
-        time: "12:00 PM – 2:00 PM",
-        location: "Mixcoac",
+        time: "12:00 PM – 1:30 PM",
+        branch: "Mixcoac",
         startDate: "03 oct 2026",
-        prices: TALLER_PRICES,
+        productId: "prin-sabados",
+        prices: [
+          { label: "Individual", value: 1000 },
+          { label: "Dos personas", value: 1800 },
+        ],
+        group: "Sábados",
+        groupPriceLabel: "Costo mensual",
       },
       {
         days: "Domingos",
         time: "11:00 AM – 1:00 PM",
-        location: "Mixcoac",
+        branch: "Mixcoac",
         startDate: "04 oct 2026",
+        productId: "tall-domingos",
         prices: TALLER_PRICES,
-      },
-      {
-        days: "Lunes y Miércoles",
-        time: "8:00 PM – 9:30 PM",
-        location: "Mixcoac",
-        startDate: "05 oct 2026",
-        prices: TALLER_PRICES,
-      },
-      {
-        days: "Martes y Jueves",
-        time: "8:00 PM – 9:30 PM",
-        location: "Mixcoac y Azcapotzalco",
-        startDate: "06 oct 2026",
-        prices: TALLER_PRICES,
-      },
-    ],
-  },
-  {
-    id: "principiantes",
-    isNew: true,
-    location: "Mixcoac",
-    title: "Solo Principiantes",
-    subtitle: "Desde CERO",
-    description:
-      "Empieza desde cero, sin experiencia previa. Grupos pensados para que des tus primeros pasos con confianza y disfrutes el proceso.",
-    priceLabel: "Costo mensual",
-    rows: [
-      {
-        days: "Lunes y Miércoles",
-        time: "7:00 PM – 8:00 PM",
-        prices: [
-          { label: "Individual", value: 1100 },
-          { label: "Dos personas", value: 2000 },
-        ],
-      },
-      {
-        days: "Sábados",
-        time: "12:00 PM – 1:30 PM",
-        prices: [
-          { label: "Individual", value: 1000 },
-          { label: "Dos personas", value: 1800 },
-        ],
+        group: "Domingos",
+        groupPriceLabel: "Costo mensual",
       },
       {
         days: "Domingos",
         time: "12:30 PM – 2:00 PM",
+        branch: "Mixcoac",
+        productId: "prin-domingos",
         prices: [
           { label: "Individual", value: 1000 },
           { label: "Dos personas", value: 1800 },
         ],
+        group: "Domingos",
+        groupPriceLabel: "Costo mensual",
+      },
+      {
+        days: "Lunes y Miércoles",
+        time: "7:00 PM – 8:00 PM",
+        branch: "Mixcoac",
+        productId: "prin-lunes",
+        prices: [
+          { label: "Individual", value: 1000 },
+          { label: "Dos personas", value: 1800 },
+        ],
+        group: "Lunes y Miércoles",
+        groupPriceLabel: "Costo mensual",
+      },
+      {
+        days: "Lunes y Miércoles",
+        time: "8:00 PM – 9:30 PM",
+        branch: "Mixcoac",
+        startDate: "05 oct 2026",
+        productId: "tall-lunes",
+        prices: TALLER_PRICES,
+        group: "Lunes y Miércoles",
+        groupPriceLabel: "Costo mensual",
+      },
+      {
+        days: "Martes y Jueves",
+        time: "8:00 PM – 9:30 PM",
+        branch: "Mixcoac",
+        startDate: "06 oct 2026",
+        productId: "tall-martes",
+        prices: TALLER_PRICES,
+        group: "Martes y Jueves",
+        groupPriceLabel: "Costo mensual",
+      },
+      // Azcapotzalco
+      {
+        days: "Martes y Jueves",
+        time: "7:00 PM – 8:00 PM",
+        branch: "Azcapotzalco",
+        productId: "azca-martes7",
+        prices: [
+          { label: "Individual", value: 1000 },
+          { label: "Dos personas", value: 1800 },
+        ],
+        group: "Martes y Jueves",
+        groupPriceLabel: "Costo mensual",
+      },
+      {
+        days: "Martes y Jueves",
+        time: "8:00 PM – 9:30 PM",
+        branch: "Azcapotzalco",
+        startDate: "06 oct 2026",
+        productId: "azca-martes8",
+        prices: TALLER_PRICES,
+        group: "Martes y Jueves",
+        groupPriceLabel: "Costo mensual",
       },
     ],
   },
@@ -113,6 +153,7 @@ const programs: Program[] = [
     id: "cubana",
     isNew: true,
     location: "Mixcoac",
+    noPromo: true,
     title: "Salsa Cubana en Pareja ''OTRO NIVEL''",
     subtitle: "Otro Nivel",
     description:
@@ -122,22 +163,38 @@ const programs: Program[] = [
       {
         days: "Lunes y Miércoles",
         time: "7:00 PM – 8:00 PM",
-        prices: [{ label: "Pareja", value: 2800, accent: true }],
+        branch: "Mixcoac",
+        productId: "cub-lunes7",
+        prices: [{ label: "Pareja", value: 1400, accent: true }],
+        group: "Lunes y Miércoles",
+        groupPriceLabel: "Costo mensual",
       },
       {
         days: "Lunes y Miércoles",
         time: "9:30 PM – 10:30 PM",
-        prices: [{ label: "Pareja", value: 2800, accent: true }],
+        branch: "Mixcoac",
+        productId: "cub-lunes9",
+        prices: [{ label: "Pareja", value: 1400, accent: true }],
+        group: "Lunes y Miércoles",
+        groupPriceLabel: "Costo mensual",
       },
       {
         days: "Viernes",
         time: "7:00 PM – 8:00 PM",
-        prices: [{ label: "Pareja", value: 2400, accent: true }],
+        branch: "Mixcoac",
+        productId: "cub-viernes",
+        prices: [{ label: "Pareja", value: 1200, accent: true }],
+        group: "Viernes",
+        groupPriceLabel: "Costo mensual",
       },
       {
         days: "Domingos",
         time: "1:00 PM – 2:00 PM",
-        prices: [{ label: "Pareja", value: 2400, accent: true }],
+        branch: "Mixcoac",
+        productId: "cub-domingo",
+        prices: [{ label: "Pareja", value: 1200, accent: true }],
+        group: "Domingos",
+        groupPriceLabel: "Costo mensual",
       },
     ],
   },
@@ -153,6 +210,7 @@ export default function PricingSection() {
     threshold: 0.1,
   })
   const promoOn = isPromoActive()
+  const [payTarget, setPayTarget] = useState<Program | null>(null)
 
   return (
     <section id="precios" className="relative scroll-mt-24 overflow-hidden bg-background py-20 md:py-28">
@@ -212,7 +270,7 @@ export default function PricingSection() {
                     {program.isNew && (
                       <span className="inline-flex animate-pulse items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[11px] font-bold uppercase tracking-[0.15em] text-white shadow-lg shadow-accent/40">
                         <Sparkles size={13} />
-                        ¡Nuevos horarios!
+                        ¡Nuevo Taller!
                       </span>
                     )}
                     {program.location && (
@@ -230,7 +288,7 @@ export default function PricingSection() {
                     <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       {program.priceLabel}
                     </p>
-                    {promoOn && (
+                    {promoOn && !program.noPromo && (
                       <span className="inline-flex items-center rounded-full bg-[hsl(45,90%,55%,0.25)] px-2 py-0.5 text-[10px] font-bold tracking-wide text-[hsl(35,90%,32%)]">
                         50% DESC
                       </span>
@@ -241,39 +299,71 @@ export default function PricingSection() {
                   </p>
                 </div>
 
-                {/* Cartelera: una fila por día */}
+                {/* Cartelera: horarios agrupados por día */}
                 <div className="divide-y divide-dashed divide-foreground/10">
-                  {program.rows.map((row) => (
-                    <div
-                      key={`${row.days} ${row.time}`}
-                      className="flex flex-col gap-2 py-4 md:flex-row md:items-center md:gap-6"
-                    >
+                  {program.rows.map((row, index) => {
+                    const prev = index > 0 ? program.rows[index - 1] : null
+                    const showBranch = !!row.branch && (!prev || prev.branch !== row.branch)
+                    const showGroupHeader =
+                      !!row.group &&
+                      (!prev || prev.branch !== row.branch || prev.group !== row.group)
+                    const groupStartDate = row.group
+                      ? program.rows.find(
+                          (r) => r.group === row.group && r.branch === row.branch && r.startDate,
+                        )?.startDate
+                      : undefined
+                    return (
+                      <div key={`${row.branch ?? ""} ${row.days} ${row.time}`}>
+                        {showBranch && (
+                          <div className="flex items-center gap-2 pt-5">
+                            <MapPin size={15} className="shrink-0 text-primary" />
+                            <p className="text-sm font-bold uppercase tracking-[0.2em] text-secondary">
+                              {row.branch}
+                            </p>
+                          </div>
+                        )}
+                        {showGroupHeader && (
+                          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pt-4">
+                            <div className="flex flex-wrap items-baseline gap-x-3">
+                              <p className="font-dancing text-3xl leading-none text-primary">
+                                {row.group}
+                              </p>
+                              {groupStartDate && (
+                                <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-secondary">
+                                  <Calendar size={13} className="shrink-0" />
+                                  Inicia {groupStartDate}
+                                </span>
+                              )}
+                            </div>
+                            {row.groupPriceLabel && (
+                              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                                {row.groupPriceLabel}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                        <div
+                          className={`flex flex-col gap-2 md:flex-row md:items-center md:gap-6 ${
+                            showGroupHeader ? "pb-4 pt-3" : "py-4"
+                          }`}
+                        >
                       <div className="shrink-0 md:w-56">
                         <p className="font-dancing text-2xl leading-none text-foreground">
-                          {row.days}
+                          {row.group === row.days ? row.time : row.days}
                         </p>
                       </div>
                       <div className="shrink-0 md:w-52">
-                        <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary">
-                          {row.time}
-                        </p>
-                        {(row.location || row.startDate) && (
+                        {row.group !== row.days && (
+                          <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary">
+                            {row.time}
+                          </p>
+                        )}
+                        {row.location && (
                           <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
-                            {row.location && (
-                              <span className="flex items-center gap-1">
-                                <MapPin size={11} className="shrink-0 text-primary" />
-                                {row.location}
-                              </span>
-                            )}
-                            {row.startDate && (
-                              <span className="flex items-center gap-1">
-                                <Calendar size={11} className="shrink-0 text-primary" />
-                                Inicia{" "}
-                                <span className="font-semibold text-foreground">
-                                  {row.startDate}
-                                </span>
-                              </span>
-                            )}
+                            <span className="flex items-center gap-1">
+                              <MapPin size={11} className="shrink-0 text-primary" />
+                              {row.location}
+                            </span>
                           </div>
                         )}
                       </div>
@@ -283,7 +373,7 @@ export default function PricingSection() {
                             <span className="text-[11px] uppercase tracking-wider text-muted-foreground">
                               {price.label}
                             </span>
-                            {promoOn && (
+                            {promoOn && !program.noPromo && (
                               <span className="text-xs font-semibold text-muted-foreground line-through opacity-60">
                                 {formatCurrency(price.value)}
                               </span>
@@ -294,7 +384,7 @@ export default function PricingSection() {
                               }`}
                             >
                               {formatCurrency(
-                                promoOn
+                                promoOn && !program.noPromo
                                   ? Math.round(price.value * (1 - PROMO_DISCOUNT))
                                   : price.value
                               )}
@@ -302,8 +392,10 @@ export default function PricingSection() {
                           </div>
                         ))}
                       </div>
+                      </div>
                     </div>
-                  ))}
+                    )
+                  })}
                 </div>
 
                 {/* CTA único del programa */}
@@ -311,15 +403,24 @@ export default function PricingSection() {
                   <p className="text-xs leading-relaxed text-muted-foreground">
                     ¿Tienes dudas? Escríbenos y te ayudamos a apartar tu lugar.
                   </p>
-                  <a
-                    href="https://wa.me/525579388566"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-primary/25 transition-all hover:brightness-110"
-                  >
-                    <MessageCircle size={14} />
-                    Reservar
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                {/*   <button
+                      onClick={() => setPayTarget(program)}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-secondary px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-secondary/25 transition-all hover:brightness-110"
+                    >
+                      <CreditCard size={14} />
+                      Pagar con Mercado Pago
+                    </button>  */}
+                    <a
+                      href="https://wa.me/525579388566"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-primary/25 transition-all hover:brightness-110"
+                    >
+                      <MessageCircle size={14} />
+                      Reservar
+                    </a>
+                  </div>
                 </div>
               </div>
             ))}
@@ -327,17 +428,27 @@ export default function PricingSection() {
         </div>
 
         <p className="mx-auto mt-10 max-w-lg text-center text-sm leading-relaxed text-muted-foreground">
-          Los talleres tienen costo por curso y los planes son mensuales. Todos los precios son
-          en MXN.{" "}
+          Todos los planes son mensuales. Todos los precios son en MXN.{" "}
           {promoOn && (
             <span className="font-semibold text-foreground">
-              El 50% de descuento es válido hasta el 30 de septiembre del 2026.
+              El 50% de descuento aplica a los planes de principiantes y es válido hasta el 30 de septiembre del 2026.
             </span>
           )}{" "}
           Puedes apartar tu lugar pagando en Oxxo, realizando una transferencia bancaria, con
           tarjetas de crédito o pagando directo en nuestra sucursal.
         </p>
       </div>
+
+      {/* Modal de pago con Mercado Pago (todos los cursos) */}
+      <PaymentForm
+        key={payTarget?.id}
+        open={!!payTarget}
+        onClose={() => setPayTarget(null)}
+        rows={payTarget?.rows ?? []}
+        title={payTarget?.title}
+        noPromo={payTarget?.noPromo}
+        location={payTarget?.location}
+      />
     </section>
   )
 }

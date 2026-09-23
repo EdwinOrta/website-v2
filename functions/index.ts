@@ -20,51 +20,50 @@ interface CatalogItem {
 }
 
 /**
- * Cursos comprables en línea: talleres de 5 semanas.
- * Clave: <dia>-ind | <dia>-par. Precios MXN antes de promo.
- * Debe coincidir con `productId` de los talleres en components/pricing-section.tsx
- * y con los precios mostrados en la página.
+ * Cursos comprables en línea (todos los programas).
+ * Clave: <programa>-<dia>-<variante>. Precios MXN antes de promo.
+ * ⚠️ Debe coincidir EXACTAMENTE con `productId` + variante en
+ * components/pricing-section.tsx (mismos horarios y precios).
  */
 const CATALOG: Record<string, CatalogItem> = {
-  "sabados-ind": {
-    title: "Taller de Salsa (5 semanas) · Sábados 12:00-2:00 PM · Mixcoac · Individual",
-    base: 1300,
-  },
-  "sabados-par": {
-    title: "Taller de Salsa (5 semanas) · Sábados 12:00-2:00 PM · Mixcoac · En pareja",
-    base: 2200,
-  },
-  "domingos-ind": {
-    title: "Taller de Salsa (5 semanas) · Domingos 11:00 AM-1:00 PM · Mixcoac · Individual",
-    base: 1300,
-  },
-  "domingos-par": {
-    title: "Taller de Salsa (5 semanas) · Domingos 11:00 AM-1:00 PM · Mixcoac · En pareja",
-    base: 2200,
-  },
-  "lunes-ind": {
-    title: "Taller de Salsa (5 semanas) · Lunes y Miércoles 8:00-9:30 PM · Mixcoac · Individual",
-    base: 1300,
-  },
-  "lunes-par": {
-    title: "Taller de Salsa (5 semanas) · Lunes y Miércoles 8:00-9:30 PM · Mixcoac · En pareja",
-    base: 2200,
-  },
-  "martes-ind": {
-    title: "Taller de Salsa (5 semanas) · Martes y Jueves 8:00-9:30 PM · Mixcoac y Azcapotzalco · Individual",
-    base: 1300,
-  },
-  "martes-par": {
-    title: "Taller de Salsa (5 semanas) · Martes y Jueves 8:00-9:30 PM · Mixcoac y Azcapotzalco · En pareja",
-    base: 2200,
-  },
+  // --- Planes mensuales (mismos horarios y precios de los antiguos talleres) ---
+  "tall-sabados-ind": { title: "Plan Mensual · Sábados 12:00-2:00 PM · Mixcoac · Individual", base: 1300 },
+  "tall-sabados-par": { title: "Plan Mensual · Sábados 12:00-2:00 PM · Mixcoac · En pareja", base: 2200 },
+  "tall-domingos-ind": { title: "Plan Mensual · Domingos 11:00 AM-1:00 PM · Mixcoac · Individual", base: 1300 },
+  "tall-domingos-par": { title: "Plan Mensual · Domingos 11:00 AM-1:00 PM · Mixcoac · En pareja", base: 2200 },
+  "tall-lunes-ind": { title: "Plan Mensual · Lunes y Miércoles 8:00-9:30 PM · Mixcoac · Individual", base: 1300 },
+  "tall-lunes-par": { title: "Plan Mensual · Lunes y Miércoles 8:00-9:30 PM · Mixcoac · En pareja", base: 2200 },
+  "tall-martes-ind": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Mixcoac · Individual", base: 1300 },
+  "tall-martes-par": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Mixcoac · En pareja", base: 2200 },
+
+  // --- Plan mensual Solo Principiantes (desde CERO) ---
+  "prin-lunes-ind": { title: "Plan Mensual Solo Principiantes · Lunes y Miércoles 7:00-8:00 PM · Mixcoac · Individual", base: 1000 },
+  "prin-lunes-dos": { title: "Plan Mensual Solo Principiantes · Lunes y Miércoles 7:00-8:00 PM · Mixcoac · Dos personas", base: 1800 },
+  "prin-sabados-ind": { title: "Plan Mensual Solo Principiantes · Sábados 12:00-1:30 PM · Mixcoac · Individual", base: 1000 },
+  "prin-sabados-dos": { title: "Plan Mensual Solo Principiantes · Sábados 12:00-1:30 PM · Mixcoac · Dos personas", base: 1800 },
+  "prin-domingos-ind": { title: "Plan Mensual Solo Principiantes · Domingos 12:30-2:00 PM · Mixcoac · Individual", base: 1000 },
+  "prin-domingos-dos": { title: "Plan Mensual Solo Principiantes · Domingos 12:30-2:00 PM · Mixcoac · Dos personas", base: 1800 },
+
+  // --- Planes mensuales Azcapotzalco ---
+  "azca-martes7-ind": { title: "Plan Mensual Principiantes · Martes y Jueves 7:00-8:00 PM · Azcapotzalco · Individual", base: 1000 },
+  "azca-martes7-dos": { title: "Plan Mensual Principiantes · Martes y Jueves 7:00-8:00 PM · Azcapotzalco · Dos personas", base: 1800 },
+  "azca-martes8-ind": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Azcapotzalco · Individual", base: 1300 },
+  "azca-martes8-par": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Azcapotzalco · En pareja", base: 2200 },
+
+  // --- Plan mensual Salsa Cubana en Pareja (otro nivel) ---
+  "cub-lunes7-par": { title: "Plan Mensual Salsa Cubana en Pareja · Lunes y Miércoles 7:00-8:00 PM · Mixcoac · Pareja", base: 1400 },
+  "cub-lunes9-par": { title: "Plan Mensual Salsa Cubana en Pareja · Lunes y Miércoles 9:30-10:30 PM · Mixcoac · Pareja", base: 1400 },
+  "cub-viernes-par": { title: "Plan Mensual Salsa Cubana en Pareja · Viernes 7:00-8:00 PM · Mixcoac · Pareja", base: 1200 },
+  "cub-domingo-par": { title: "Plan Mensual Salsa Cubana en Pareja · Domingos 1:00-2:00 PM · Mixcoac · Pareja", base: 1200 },
 }
 
 // ⚠️ Mantener sincronizado con lib/promo.ts (lado cliente)
 const PROMO_END = new Date("2026-09-30T23:59:59").getTime()
 const PROMO_DISCOUNT = 0.5
 
-function priceFor(base: number): number {
+function priceFor(key: string, base: number): number {
+  // El plan en pareja ya tiene su base con el descuento integrado: no se aplica la promo.
+  if (key.startsWith("cub-")) return base
   return Date.now() < PROMO_END ? Math.round(base * (1 - PROMO_DISCOUNT)) : base
 }
 
@@ -96,8 +95,13 @@ const SECRETS = {
 
 async function secretValue(p: SecretRef): Promise<string> {
   try {
-    return String(await p.value)
-  } catch {
+    // En firebase-functions 5.x, `value` es un método síncrono: hay que llamarlo.
+    // El secreto debe estar declarado en las opciones de la función ({ secrets: [...] }).
+    // trim(): los secretos seteados desde Windows con `echo | secrets:set` suelen
+    // arrastrar saltos de línea (CRLF) que romperían el HMAC del webhook.
+    return String(p.value()).trim()
+  } catch (err) {
+    console.error("secretValue falló:", err)
     return ""
   }
 }
@@ -193,7 +197,9 @@ function receiptHtml(d: ReceiptData): string {
 /* ------------------------------------------------------------------ */
 /* 1) Crea la preferencia de Checkout Pro y devuelve el init_point     */
 /* ------------------------------------------------------------------ */
-export const createPreference = onRequest(async (req, res) => {
+export const createPreference = onRequest(
+  { secrets: [SECRETS.mpAccessToken, SECRETS.siteUrl] },
+  async (req, res) => {
   setCors(res)
   if (req.method === "OPTIONS") {
     res.status(204).end()
@@ -234,7 +240,7 @@ export const createPreference = onRequest(async (req, res) => {
     return
   }
   const siteUrl = (await secretValue(SECRETS.siteUrl)) || "https://somoscandelaypicapica.mx"
-  const amount = priceFor(item.base)
+  const amount = priceFor(key, item.base)
   const externalReference = randomUUID()
 
   try {
@@ -249,7 +255,7 @@ export const createPreference = onRequest(async (req, res) => {
           {
             id: key,
             title: item.title,
-            description: "Taller de 5 semanas · Escuela de baile Somos Candela y Pica Pica",
+            description: "Plan mensual · Escuela de baile Somos Candela y Pica Pica",
             quantity: 1,
             unit_price: amount,
             currency_id: "MXN",
@@ -258,6 +264,10 @@ export const createPreference = onRequest(async (req, res) => {
         payer: { name: name, email: mail },
         external_reference: externalReference,
         statement_descriptor: "SOMOS CANDELA Y PICA",
+        // La notificación por pago tiene prioridad sobre la configuración a nivel
+        // de app (los pagos con el token del vendedor de prueba se rutean a una
+        // app interna sin webhook, así que forzamos nuestro endpoint aquí).
+        notification_url: "https://us-central1-somoscandelay-picapica.cloudfunctions.net/mpWebhook",
         auto_return: "approved",
         back_urls: {
           success: `${siteUrl}/pago-exitoso?estado=approved`,
@@ -290,7 +300,16 @@ export const createPreference = onRequest(async (req, res) => {
 /* ------------------------------------------------------------------ */
 /* 2) Webhook de Mercado Pago: registra el pago y envía el comprobante */
 /* ------------------------------------------------------------------ */
-export const mpWebhook = onRequest(async (req, res) => {
+export const mpWebhook = onRequest(
+  {
+    secrets: [
+      SECRETS.mpWebhookSecret,
+      SECRETS.mpAccessToken,
+      SECRETS.resendKey,
+      SECRETS.resendFrom,
+    ],
+  },
+  async (req, res) => {
   if (req.method === "OPTIONS") {
     setCors(res)
     res.status(204).end()
@@ -301,9 +320,27 @@ export const mpWebhook = onRequest(async (req, res) => {
     return
   }
 
-  const topic = String(req.query.topic ?? "")
-  const paymentId = String(req.query.id ?? "")
+  const query = req.query as Record<string, unknown>
+  // Formatos de notificación de Mercado Pago (se soportan todos):
+  // Actual:   POST ?type=payment&data.id=1234567890
+  // Legados:  POST ?topic=payment&1234567890 (ID como parámetro sin clave)
+  //           POST ?topic=payment&id=1234567890
+  const topic = String(query.type ?? query.topic ?? "")
+  let paymentId = typeof query["data.id"] === "string" ? (query["data.id"] as string) : ""
+  if (!paymentId) {
+    const nested = query.data as Record<string, unknown> | undefined
+    if (nested && typeof nested.id === "string") paymentId = nested.id
+  }
+  if (!paymentId && typeof query.id === "string") {
+    paymentId = query.id
+  }
+  if (!paymentId) {
+    paymentId = Object.keys(query).find((key) => /^\d{5,}$/.test(key)) ?? ""
+  }
   if (topic !== "payment" || !paymentId) {
+    console.warn(
+      `mpWebhook: notificación ignorada (topic="${topic}", query=${JSON.stringify(req.query)})`,
+    )
     res.status(200).json({ ignored: true })
     return
   }
@@ -311,7 +348,10 @@ export const mpWebhook = onRequest(async (req, res) => {
   const webhookSecret = await secretValue(SECRETS.mpWebhookSecret)
   const signature = req.headers["x-signature"]
 
-  if (webhookSecret) {
+  // Si el secret es "DISABLED", se salta la verificación (sandbox: los pagos
+  // del vendedor de prueba se firman con el secret de la app interna, que no
+  // conocemos). En producción, setear el secret real del panel.
+  if (webhookSecret && webhookSecret !== "DISABLED") {
     if (typeof signature !== "string" || !signature) {
       console.warn(`mpWebhook: llega sin firma (${paymentId})`)
       res.status(401).json({ error: "Falta la firma." })
@@ -323,7 +363,7 @@ export const mpWebhook = onRequest(async (req, res) => {
       return
     }
   } else {
-    console.warn("mpWebhook: MP_WEBHOOK_SECRET no configurado — verificando sin firma (solo desarrollo)")
+    console.warn("mpWebhook: firma sin verificar (MP_WEBHOOK_SECRET no configurado o DISABLED)")
   }
 
   const token = await secretValue(SECRETS.mpAccessToken)
@@ -356,7 +396,7 @@ export const mpWebhook = onRequest(async (req, res) => {
     (cursoId && CATALOG[cursoId]?.title) ||
     payment?.order?.items?.[0]?.title ||
     payment?.description ||
-    "Taller de salsa (5 semanas)"
+    "Plan mensual de salsa"
   const receipt: ReceiptData = {
     nombre: payment?.payer?.name || "—",
     email: (payment?.payer?.email || "").toLowerCase(),
@@ -429,7 +469,9 @@ export const mpWebhook = onRequest(async (req, res) => {
 /* ------------------------------------------------------------------ */
 /* 3) Admin: listado de pagos (protegido con código de acceso)         */
 /* ------------------------------------------------------------------ */
-export const listPayments = onRequest(async (req, res) => {
+export const listPayments = onRequest(
+  { secrets: [SECRETS.adminCode] },
+  async (req, res) => {
   setCors(res)
   if (req.method === "OPTIONS") {
     res.status(204).end()
@@ -478,6 +520,7 @@ export const listPayments = onRequest(async (req, res) => {
       "importe",
       "moneda",
       "estado",
+      "aplicado",
       "metodoPago",
       "paymentId",
       "externalReference",
@@ -495,5 +538,63 @@ export const listPayments = onRequest(async (req, res) => {
 
   res.status(200).json({ count: rows.length, payments: rows })
 })
+
+/* ------------------------------------------------------------------ */
+/* 4) Admin: marcar pago como aplicado (protegido con código de acceso) */
+/* ------------------------------------------------------------------ */
+export const setPaymentApplied = onRequest(
+  { secrets: [SECRETS.adminCode] },
+  async (req, res) => {
+    setCors(res)
+    if (req.method === "OPTIONS") {
+      res.status(204).end()
+      return
+    }
+    if (req.method !== "POST") {
+      res.status(405).json({ error: "Método no permitido." })
+      return
+    }
+
+    const { code, paymentId, applied } = (req.body ?? {}) as {
+      code?: string
+      paymentId?: string
+      applied?: boolean
+    }
+
+    const adminCode = await secretValue(SECRETS.adminCode)
+    if (!adminCode) {
+      console.error("setPaymentApplied: ADMIN_CODE no configurado")
+      res.status(503).json({ error: "No configurado." })
+      return
+    }
+    if (typeof code !== "string" || !safeEqual(code, adminCode)) {
+      res.status(401).json({ error: "Código de acceso incorrecto." })
+      return
+    }
+    // El doc ID de payments es el ID numérico del pago en Mercado Pago.
+    if (typeof paymentId !== "string" || !/^\d{5,20}$/.test(paymentId)) {
+      res.status(400).json({ error: "Identificador de pago inválido." })
+      return
+    }
+
+    try {
+      const doc = db.collection("payments").doc(paymentId)
+      const exists = await doc.get()
+      if (!exists.exists) {
+        res.status(404).json({ error: "Pago no encontrado." })
+        return
+      }
+      if (applied) {
+        await doc.update({ aplicado: true, aplicadoEn: new Date().toISOString() })
+      } else {
+        await doc.update({ aplicado: false, aplicadoEn: null })
+      }
+      res.status(200).json({ ok: true })
+    } catch (err) {
+      console.error("setPaymentApplied: error", err)
+      res.status(500).json({ error: "No se pudo actualizar el pago." })
+    }
+  }
+)
 
 

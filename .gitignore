@@ -11,3 +11,10 @@ node_modules/
 
 .firebase
 /out
+
+# Cloud Functions
+functions/node_modules/
+functions/dist/
+functions/package-lock.json
+# Manifest de discovery generado en predeploy (functions/scripts/gen-functions-yaml.cjs)
+functions/functions.yaml

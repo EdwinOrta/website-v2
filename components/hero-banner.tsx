@@ -12,7 +12,7 @@ import { useScrollReveal } from "@/hooks/use-scroll-reveal"
 
 const facts = [
   { icon: MapPin, label: "2 sucursales", detail: "Mixcoac y Azcapotzalco" },
-  { icon: CalendarDays, label: "4 talleres", detail: "cada semana" },
+  { icon: CalendarDays, label: "8 horarios", detail: "cada semana" },
   { icon: Clock, label: "Multiples horarios", detail: "para todos" },
   { icon: Sparkles, label: "Sin experiencia", detail: "ni pareja necesaria" },
 ]
@@ -71,10 +71,10 @@ export default function HeroBanner() {
             href="#precios"
             className="group mt-8 inline-flex items-center justify-center gap-4 rounded-2xl bg-primary px-6 py-4 shadow-xl shadow-black/30 transition-all hover:-translate-y-0.5 hover:brightness-110"
           >
-            <div className="flex flex-col items-start gap-2">
+            <div className="flex flex-col items-center gap-2">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 <span className="shrink-0 rounded-full bg-[hsl(45,90%,55%,0.3)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[hsl(45,100%,72%)]">
-                  ¡Nuevos talleres!
+                  ¡Nuevos horarios!
                 </span>
                 <span className="text-sm font-medium text-white md:text-base">
                   Empieza desde CERO o sube de nivel en pareja
@@ -82,10 +82,10 @@ export default function HeroBanner() {
               </div>
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 <span className="shrink-0 rounded-full bg-[hsl(45,90%,55%,0.3)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[hsl(45,100%,72%)]">
-                  ¡Nuevos horarios!
+                  ¡Nuevo taller!
                 </span>
                 <span className="text-sm font-medium text-white md:text-base">
-                  ¡Ahora también los viernes! · Solo en Mixcoac
+                  ¡Baile en pareja "Otro Nivel"! · Solo en Mixcoac
                 </span>
               </div>
             </div>

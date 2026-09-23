@@ -13,7 +13,7 @@ const steps: {
   {
     title: "Elige tu horario",
     description:
-      "Cuatro talleres por semana entre Mixcoac y Azcapotzalco: sábados, domingos y días de semana.",
+      "Ocho horarios por semana entre Mixcoac y Azcapotzalco: sábados, domingos y días de semana.",
     theme: "primary",
   },
   {
