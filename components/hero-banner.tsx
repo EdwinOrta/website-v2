@@ -11,8 +11,8 @@ import {
 import { useScrollReveal } from "@/hooks/use-scroll-reveal"
 
 const facts = [
-  { icon: MapPin, label: "2 sucursales", detail: "Mixcoac y Azcapotzalco" },
-  { icon: CalendarDays, label: "8 horarios", detail: "cada semana" },
+  { icon: MapPin, label: "1 sucursal", detail: "Mixcoac" },
+  { icon: CalendarDays, label: "6 horarios", detail: "cada semana" },
   { icon: Clock, label: "Multiples horarios", detail: "para todos" },
   { icon: Sparkles, label: "Sin experiencia", detail: "ni pareja necesaria" },
 ]
@@ -77,15 +77,7 @@ export default function HeroBanner() {
                   ¡Nuevos horarios!
                 </span>
                 <span className="text-sm font-medium text-white md:text-base">
-                  Empieza desde CERO o sube de nivel en pareja
-                </span>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <span className="shrink-0 rounded-full bg-[hsl(45,90%,55%,0.3)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[hsl(45,100%,72%)]">
-                  ¡Nuevo taller!
-                </span>
-                <span className="text-sm font-medium text-white md:text-base">
-                  ¡Baile en pareja "Otro Nivel"! · Solo en Mixcoac
+                  Empieza desde CERO y aprende a bailar
                 </span>
               </div>
             </div>

@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react"
 import { useScrollReveal, useStaggerReveal } from "@/hooks/use-scroll-reveal"
 
 const photos = [
-  { src: "/images/community-7.webp", alt: "Pista llena durante la clase", span: "col-span-2 row-span-2" },
+  { src: "/images/community-8.webp", alt: "Pista llena durante la clase", span: "col-span-2 row-span-2" },
   { src: "/images/community-1.webp", alt: "Noche social de salsa", span: "col-span-2" },
   { src: "/images/community-3.webp", alt: "Amigos después de clase", span: "" },
   { src: "/images/community-4.webp", alt: "Instructor enseñando salsa", span: "" },

@@ -27,28 +27,27 @@ interface CatalogItem {
  */
 const CATALOG: Record<string, CatalogItem> = {
   // --- Planes mensuales (mismos horarios y precios de los antiguos talleres) ---
-  "tall-sabados-ind": { title: "Plan Mensual · Sábados 12:00-2:00 PM · Mixcoac · Individual", base: 1300 },
+  "tall-sabados-ind": { title: "Plan Mensual · Sábados 12:00-2:00 PM · Mixcoac · Individual", base: 1200 },
   "tall-sabados-par": { title: "Plan Mensual · Sábados 12:00-2:00 PM · Mixcoac · En pareja", base: 2200 },
-  "tall-domingos-ind": { title: "Plan Mensual · Domingos 11:00 AM-1:00 PM · Mixcoac · Individual", base: 1300 },
-  "tall-domingos-par": { title: "Plan Mensual · Domingos 11:00 AM-1:00 PM · Mixcoac · En pareja", base: 2200 },
-  "tall-lunes-ind": { title: "Plan Mensual · Lunes y Miércoles 8:00-9:30 PM · Mixcoac · Individual", base: 1300 },
-  "tall-lunes-par": { title: "Plan Mensual · Lunes y Miércoles 8:00-9:30 PM · Mixcoac · En pareja", base: 2200 },
-  "tall-martes-ind": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Mixcoac · Individual", base: 1300 },
-  "tall-martes-par": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Mixcoac · En pareja", base: 2200 },
+  "tall-domingos-ind": { title: "Plan Mensual · Domingos 11:00 AM-12:30 PM · Mixcoac · Individual", base: 1200 },
+  "tall-domingos-dos": { title: "Plan Mensual · Domingos 11:00 AM-12:30 PM · Mixcoac · Dos personas", base: 2200 },
+  "tall-lunes-ind": { title: "Plan Mensual · Lunes y Miércoles 8:00-9:30 PM · Mixcoac · Individual", base: 1400 },
+  "tall-lunes-par": { title: "Plan Mensual · Lunes y Miércoles 8:00-9:30 PM · Mixcoac · En pareja", base: 2400 },
+  "tall-martes-ind": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Mixcoac · Individual", base: 1400 },
+  "tall-martes-par": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Mixcoac · En pareja", base: 2400 },
 
   // --- Plan mensual Solo Principiantes (desde CERO) ---
-  "prin-lunes-ind": { title: "Plan Mensual Solo Principiantes · Lunes y Miércoles 7:00-8:00 PM · Mixcoac · Individual", base: 1000 },
-  "prin-lunes-dos": { title: "Plan Mensual Solo Principiantes · Lunes y Miércoles 7:00-8:00 PM · Mixcoac · Dos personas", base: 1800 },
-  "prin-sabados-ind": { title: "Plan Mensual Solo Principiantes · Sábados 12:00-1:30 PM · Mixcoac · Individual", base: 1000 },
-  "prin-sabados-dos": { title: "Plan Mensual Solo Principiantes · Sábados 12:00-1:30 PM · Mixcoac · Dos personas", base: 1800 },
-  "prin-domingos-ind": { title: "Plan Mensual Solo Principiantes · Domingos 12:30-2:00 PM · Mixcoac · Individual", base: 1000 },
-  "prin-domingos-dos": { title: "Plan Mensual Solo Principiantes · Domingos 12:30-2:00 PM · Mixcoac · Dos personas", base: 1800 },
+
+  "prin-sabados-ind": { title: "Plan Mensual Solo Principiantes · Sábados 12:00-1:30 PM · Mixcoac · Individual", base: 1200 },
+  "prin-sabados-dos": { title: "Plan Mensual Solo Principiantes · Sábados 12:00-1:30 PM · Mixcoac · Dos personas", base: 2200 },
 
   // --- Planes mensuales Azcapotzalco ---
-  "azca-martes7-ind": { title: "Plan Mensual Principiantes · Martes y Jueves 7:00-8:00 PM · Azcapotzalco · Individual", base: 1000 },
-  "azca-martes7-dos": { title: "Plan Mensual Principiantes · Martes y Jueves 7:00-8:00 PM · Azcapotzalco · Dos personas", base: 1800 },
-  "azca-martes8-ind": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Azcapotzalco · Individual", base: 1300 },
-  "azca-martes8-par": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Azcapotzalco · En pareja", base: 2200 },
+  "azca-martes8-ind": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Azcapotzalco · Individual", base: 1400 },
+  "azca-martes8-par": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Azcapotzalco · En pareja", base: 2400 },
+
+  // --- Plan mensual Baile para Fiestas ---
+  "fiestas-lunes-ind": { title: "Plan Mensual Baile para Fiestas · Lunes y Miércoles 7:00-8:00 PM · Mixcoac · Individual", base: 1300 },
+  "fiestas-lunes-par": { title: "Plan Mensual Baile para Fiestas · Lunes y Miércoles 7:00-8:00 PM · Mixcoac · En pareja", base: 2200 },
 
   // --- Plan mensual Salsa Cubana en Pareja (otro nivel) ---
   "cub-lunes7-par": { title: "Plan Mensual Salsa Cubana en Pareja · Lunes y Miércoles 7:00-8:00 PM · Mixcoac · Pareja", base: 1400 },
@@ -58,8 +57,8 @@ const CATALOG: Record<string, CatalogItem> = {
 }
 
 // ⚠️ Mantener sincronizado con lib/promo.ts (lado cliente)
-const PROMO_END = new Date("2026-09-30T23:59:59").getTime()
-const PROMO_DISCOUNT = 0.5
+const PROMO_END = new Date("2026-10-30T23:59:59").getTime()
+const PROMO_DISCOUNT = 0.3
 
 function priceFor(key: string, base: number): number {
   // El plan en pareja ya tiene su base con el descuento integrado: no se aplica la promo.

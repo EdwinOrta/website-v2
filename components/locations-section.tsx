@@ -17,18 +17,10 @@ const locations: LocationInfo[] = [
     name: "Mixcoac",
     address: "Av. Revolución 918, Sta. Cruz Atoyac, C.P. 03310, CDMX, México.",
     hours:
-      "Planes mensuales: Lun y Mié 7:00-8:00, 8:00-9:30 y 9:30-10:30 PM · Mar y Jue 8:00-9:30 PM · Vie 7:00-8:00 PM · Sáb 12:00-1:30 PM · Dom 11:00 AM-1:00, 12:30-2:00 y 1:00-2:00 PM",
+      "Planes mensuales: Lun y Mié 8:00-9:30 PM · Mar y Jue 8:00-9:30 PM · Sáb 12:00-1:30 PM · Dom 11:00 AM-12:30 PM",
     phone: "55 7938 8566",
     mapUrl:
       "https://maps.google.com/maps?q=Av.%20Revoluci%C3%B3n%20918%2C%20Santa%20Cruz%20Atoyac%2C%20Mexico%20City&output=embed",
-  },
-  {
-    name: "Azcapotzalco",
-    address: "Calle Castilla Ote. 69B, San Rafael, C.P. 02900, CDMX, México.",
-    hours: "Planes mensuales: Martes y Jueves 7:00-8:00 y 8:00-9:30 PM",
-    phone: "55 7938 8566",
-    mapUrl:
-      "https://maps.google.com/maps?q=Calle%20Castilla%20Ote.%2069B%2C%20San%20Rafael%2C%20Mexico%20City&output=embed",
   },
 ]
 
@@ -59,7 +51,7 @@ export default function LocationsSection() {
             </span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
-            Dos espacios disenados para que vivas la mejor experiencia de baile.
+            Un espacio disenado para que vivas la mejor experiencia de baile.
           </p>
         </div>
 

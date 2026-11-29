@@ -20,7 +20,7 @@ interface ScheduleRow {
   /** Identificador para compra en línea. Debe coincidir con CATALOG en functions/index.ts */
   productId?: string
   prices: PriceTier[]
-  /** Sucursal de la fila: "Mixcoac" / "Azcapotzalco". */
+  /** Sucursal de la fila: "Mixcoac". */
   branch?: string
   /** Subgrupo dentro de una tarjeta (ej. día de la semana: "Lunes y Miércoles"). */
   group?: string
@@ -32,8 +32,10 @@ interface Program {
   id: string
   isNew?: boolean
   location?: string
-  /** Si es true, la promo del 50% no aplica a este programa (ej. plan en pareja). */
+  /** Si es true, la promo del 30% no aplica a este programa (ej. plan en pareja). */
   noPromo?: boolean
+  /** Si es true, la tarjeta se oculta en la cartelera (programa pausado, sin borrar datos). */
+  hidden?: boolean
   title: string
   subtitle: string
   description: string
@@ -42,8 +44,8 @@ interface Program {
 }
 
 const TALLER_PRICES: PriceTier[] = [
-  { label: "Individual", value: 1300 },
-  { label: "En pareja", value: 2200 },
+  { label: "Individual", value: 1400 },
+  { label: "En pareja", value: 2400 },
 ]
 
 const programs: Program[] = [
@@ -53,7 +55,7 @@ const programs: Program[] = [
     title: "Talleres para Principiantes",
     subtitle: "Desde cero, solo o en pareja",
     description:
-      "Empieza desde cero, sin experiencia previa. Planes mensuales con clases súper dinámicas, solo o en pareja, en Mixcoac y Azcapotzalco: elige el horario que mejor te quede.",
+      "Empieza desde cero, sin experiencia previa. Planes mensuales con clases súper dinámicas, solo o en pareja, en Mixcoac: elige el horario que mejor te quede.",
     priceLabel: "Costo mensual",
     rows: [
       // Mixcoac (ordenados por fecha de inicio: de la más cercana a la más lejana)
@@ -61,54 +63,34 @@ const programs: Program[] = [
         days: "Sábados",
         time: "12:00 PM – 1:30 PM",
         branch: "Mixcoac",
-        startDate: "03 oct 2026",
+        startDate: "14 nov 2026",
         productId: "prin-sabados",
         prices: [
-          { label: "Individual", value: 1000 },
-          { label: "Dos personas", value: 1800 },
+          { label: "Individual", value: 1200 },
+          { label: "Dos personas", value: 2200 },
         ],
         group: "Sábados",
         groupPriceLabel: "Costo mensual",
       },
       {
         days: "Domingos",
-        time: "11:00 AM – 1:00 PM",
+        time: "11:00 AM – 12:30 PM",
         branch: "Mixcoac",
-        startDate: "04 oct 2026",
+        startDate: "15 nov 2026",
         productId: "tall-domingos",
-        prices: TALLER_PRICES,
-        group: "Domingos",
-        groupPriceLabel: "Costo mensual",
-      },
-      {
-        days: "Domingos",
-        time: "12:30 PM – 2:00 PM",
-        branch: "Mixcoac",
-        productId: "prin-domingos",
         prices: [
-          { label: "Individual", value: 1000 },
-          { label: "Dos personas", value: 1800 },
+          { label: "Individual", value: 1200 },
+          { label: "Dos personas", value: 2200 },
         ],
         group: "Domingos",
         groupPriceLabel: "Costo mensual",
       },
-      {
-        days: "Lunes y Miércoles",
-        time: "7:00 PM – 8:00 PM",
-        branch: "Mixcoac",
-        productId: "prin-lunes",
-        prices: [
-          { label: "Individual", value: 1000 },
-          { label: "Dos personas", value: 1800 },
-        ],
-        group: "Lunes y Miércoles",
-        groupPriceLabel: "Costo mensual",
-      },
+
       {
         days: "Lunes y Miércoles",
         time: "8:00 PM – 9:30 PM",
         branch: "Mixcoac",
-        startDate: "05 oct 2026",
+        startDate: "16 nov 2026",
         productId: "tall-lunes",
         prices: TALLER_PRICES,
         group: "Lunes y Miércoles",
@@ -118,7 +100,7 @@ const programs: Program[] = [
         days: "Martes y Jueves",
         time: "8:00 PM – 9:30 PM",
         branch: "Mixcoac",
-        startDate: "06 oct 2026",
+        startDate: "17 nov 2026",
         productId: "tall-martes",
         prices: TALLER_PRICES,
         group: "Martes y Jueves",
@@ -127,24 +109,34 @@ const programs: Program[] = [
       // Azcapotzalco
       {
         days: "Martes y Jueves",
-        time: "7:00 PM – 8:00 PM",
-        branch: "Azcapotzalco",
-        productId: "azca-martes7",
-        prices: [
-          { label: "Individual", value: 1000 },
-          { label: "Dos personas", value: 1800 },
-        ],
-        group: "Martes y Jueves",
-        groupPriceLabel: "Costo mensual",
-      },
-      {
-        days: "Martes y Jueves",
         time: "8:00 PM – 9:30 PM",
         branch: "Azcapotzalco",
-        startDate: "06 oct 2026",
         productId: "azca-martes8",
         prices: TALLER_PRICES,
         group: "Martes y Jueves",
+        groupPriceLabel: "Costo mensual",
+      },
+    ],
+  },
+  {
+    id: "fiestas",
+    isNew: true,
+    title: "Baile para Fiestas",
+    subtitle: "Lunes y Miércoles",
+    description:
+      "Aprende a bailar en fiestas: pasos, giros y musicalidad para moverte entre la gente, solo o en pareja, en Mixcoac.",
+    priceLabel: "Costo mensual",
+    rows: [
+      {
+        days: "Lunes y Miércoles",
+        time: "7:00 PM – 8:00 PM",
+        branch: "Mixcoac",
+        productId: "fiestas-lunes",
+        prices: [
+          { label: "Individual", value: 1300 },
+          { label: "En pareja", value: 2200 },
+        ],
+        group: "Lunes y Miércoles",
         groupPriceLabel: "Costo mensual",
       },
     ],
@@ -154,6 +146,7 @@ const programs: Program[] = [
     isNew: true,
     location: "Mixcoac",
     noPromo: true,
+    hidden: true,
     title: "Salsa Cubana en Pareja ''OTRO NIVEL''",
     subtitle: "Otro Nivel",
     description:
@@ -204,9 +197,39 @@ function formatCurrency(value: number) {
   return `$${value.toLocaleString("es-MX")}`
 }
 
+/** getDay(): 0 = domingo ... 6 = sábado */
+const DAYS_OF_WEEK_ES: Record<string, number> = {
+  lunes: 1, martes: 2, miercoles: 3, jueves: 4, viernes: 5, sabado: 6, domingo: 0,
+}
+
+function normalizeEs(text: string) {
+  return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+}
+
+/** Días de la semana (getDay) a los que cae un horario, p. ej. "Lunes y Miércoles" -> [1, 3]. */
+function weekdaysFromLabel(days: string): number[] {
+  const label = normalizeEs(days)
+  const found = new Set<number>()
+  for (const [name, dow] of Object.entries(DAYS_OF_WEEK_ES)) {
+    if (label.includes(name)) found.add(dow)
+  }
+  return [...found]
+}
+
+/**
+ * Etiqueta con el número de clases del plan para un horario:
+ * fines de semana (sábados / domingos) -> 5 clases; entre semana -> 8 clases.
+ */
+function classesCountLabel(days: string): string | null {
+  const dows = weekdaysFromLabel(days)
+  if (dows.length === 0) return null
+  return dows.every((d) => d === 0 || d === 6) ? "5 clases" : "8 clases"
+}
+
 export default function PricingSection() {
   const { ref: asideRef, isVisible: asideVisible } = useScrollReveal()
-  const { containerRef: listRef, visibleItems } = useStaggerReveal(programs.length, {
+  const visiblePrograms = programs.filter((p) => !p.hidden)
+  const { containerRef: listRef, visibleItems } = useStaggerReveal(visiblePrograms.length, {
     threshold: 0.1,
   })
   const promoOn = isPromoActive()
@@ -252,7 +275,7 @@ export default function PricingSection() {
 
           {/* Cartelera de horarios */}
           <div ref={listRef} className="flex flex-col gap-8 lg:col-span-8">
-            {programs.map((program, index) => (
+            {visiblePrograms.map((program, index) => (
               <div
                 key={program.id}
                 className={`group relative overflow-hidden rounded-3xl border border-foreground/10 bg-card/60 p-6 shadow-xl shadow-black/5 backdrop-blur-sm transition-all duration-700 ease-out md:p-8 ${
@@ -290,7 +313,7 @@ export default function PricingSection() {
                     </p>
                     {promoOn && !program.noPromo && (
                       <span className="inline-flex items-center rounded-full bg-[hsl(45,90%,55%,0.25)] px-2 py-0.5 text-[10px] font-bold tracking-wide text-[hsl(35,90%,32%)]">
-                        50% DESC
+                        {Math.round(PROMO_DISCOUNT * 100)}% DESC
                       </span>
                     )}
                   </div>
@@ -312,6 +335,7 @@ export default function PricingSection() {
                           (r) => r.group === row.group && r.branch === row.branch && r.startDate,
                         )?.startDate
                       : undefined
+                    const classesLabel = classesCountLabel(row.days)
                     return (
                       <div key={`${row.branch ?? ""} ${row.days} ${row.time}`}>
                         {showBranch && (
@@ -351,6 +375,12 @@ export default function PricingSection() {
                         <p className="font-dancing text-2xl leading-none text-foreground">
                           {row.group === row.days ? row.time : row.days}
                         </p>
+                        {classesLabel && (
+                          <p className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                            <Calendar size={12} className="shrink-0 text-secondary" />
+                            {classesLabel}
+                          </p>
+                        )}
                       </div>
                       <div className="shrink-0 md:w-52">
                         {row.group !== row.days && (
@@ -429,11 +459,6 @@ export default function PricingSection() {
 
         <p className="mx-auto mt-10 max-w-lg text-center text-sm leading-relaxed text-muted-foreground">
           Todos los planes son mensuales. Todos los precios son en MXN.{" "}
-          {promoOn && (
-            <span className="font-semibold text-foreground">
-              El 50% de descuento aplica a los planes de principiantes y es válido hasta el 30 de septiembre del 2026.
-            </span>
-          )}{" "}
           Puedes apartar tu lugar pagando en Oxxo, realizando una transferencia bancaria, con
           tarjetas de crédito o pagando directo en nuestra sucursal.
         </p>

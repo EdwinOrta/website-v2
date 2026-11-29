@@ -101,10 +101,6 @@ export default function Footer() {
                 <p className="font-semibold text-[hsl(38,50%,96%)]">Mixcoac</p>
                 <p className="leading-relaxed">Av. Revolución 918, Sta. Cruz Atoyac, CDMX</p>
               </li>
-              <li>
-                <p className="font-semibold text-[hsl(38,50%,96%)]">Azcapotzalco</p>
-                <p className="leading-relaxed">Calle Castilla Ote. 69B, San Rafael, CDMX</p>
-              </li>
             </ul>
           </div>
 

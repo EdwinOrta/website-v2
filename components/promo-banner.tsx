@@ -121,10 +121,10 @@ export default function PromoBanner() {
           <div className="mx-auto max-w-5xl h-full px-4 flex items-center justify-center gap-3 md:gap-8 flex-col md:flex-row">
             <div className="text-center md:text-left">
               <p className="font-bold tracking-wide leading-tight text-white text-base md:text-lg">
-                <span className="text-[hsl(45,100%,68%)]">50%</span> de descuento en tu primer curso
+                <span className="text-[hsl(45,100%,68%)]">¡EL BUEN FIN!</span> · <span className="text-[hsl(45,100%,68%)]">50%</span> de descuento
               </p>
               <p className="text-white/80 text-xs md:text-sm font-medium mt-0.5">
-                La oferta termina en:
+                La oferta termina el 14 de noviembre:
               </p>
             </div>
             <div className="hidden md:block w-px h-6 bg-white/30" />
@@ -148,7 +148,7 @@ export default function PromoBanner() {
         >
           <div className="mx-auto max-w-5xl h-full px-4 flex items-center justify-center gap-3 md:gap-8">
             <p className="font-bold tracking-wide leading-tight text-white text-xs md:text-sm">
-              <span className="text-[hsl(45,100%,68%)]">50%</span> de descuento en tu primer curso
+              <span className="text-[hsl(45,100%,68%)]">¡EL BUEN FIN!</span> · <span className="text-[hsl(45,100%,68%)]">50%</span> de descuento
             </p>
             <div className="hidden md:block w-px h-5 bg-white/30" />
             <div className="flex items-center gap-1.5">

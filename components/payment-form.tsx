@@ -20,7 +20,7 @@ export interface PayableRow {
   location?: string
   startDate?: string
   prices: PayablePrice[]
-  /** Sucursal de la fila para agrupar en el modal (ej. "Mixcoac" / "Azcapotzalco"). */
+  /** Sucursal de la fila para agrupar en el modal (ej. "Mixcoac"). */
   branch?: string
   /** Subgrupo de la fila (ej. día de la semana) para agrupar en el modal. */
   group?: string
@@ -32,7 +32,7 @@ interface PaymentFormProps {
   rows: PayableRow[]
   /** Nombre del programa (ej. "Talleres para Principiantes") para contexto en el modal. */
   title?: string
-  /** Si es true, la promo del 50% no aplica a este programa (ej. plan en pareja). */
+  /** Si es true, la promo del 30% no aplica a este programa (ej. plan en pareja). */
   noPromo?: boolean
   /** Si el programa solo se imparte en una sucursal, se muestra una nota en el modal. */
   location?: string

@@ -23,7 +23,7 @@ const SITE_URL = 'https://somoscandelaypicapica.mx'
 const SITE_NAME = 'Somos Candela y Pica Pica'
 const SITE_TITLE = `Clases de Salsa en CDMX | ${SITE_NAME}`
 const SITE_DESCRIPTION =
-  'Aprende a bailar salsa en CDMX. Clases para todos los niveles, con o sin pareja, en Mixcoac y Azcapotzalco.'
+  'Aprende a bailar salsa en CDMX. Clases para todos los niveles, con o sin pareja, en Mixcoac.'
 const GA_ID = 'G-4WSSTKFS49'
 
 export const metadata: Metadata = {

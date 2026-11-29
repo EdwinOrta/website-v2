@@ -13,7 +13,7 @@ const steps: {
   {
     title: "Elige tu horario",
     description:
-      "Ocho horarios por semana entre Mixcoac y Azcapotzalco: sábados, domingos y días de semana.",
+      "Clases durante toda la semana en Mixcoac: lunes, miércoles, martes, jueves, sábados y domingos.",
     theme: "primary",
   },
   {
