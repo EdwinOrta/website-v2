@@ -1,28 +1,29 @@
 # Somos Candela y Pica Pica
 
-> Escuela de baile de salsa en la Ciudad de México (CDMX). Clases para todos los niveles, sin experiencia previa y sin necesidad de pareja. Grupos semanales en nuestra sucursal de Mixcoac.
+> Escuela de baile de salsa en la Ciudad de México (CDMX). Clases para todos los niveles, sin experiencia previa y sin necesidad de pareja. Grupos semanales en nuestras sucursales de Mixcoac y Azcapotzalco.
 
-## Secciones del sitio
-- [Nuestro curso](https://somoscandelaypicapica.mx/#curso): Clases de salsa desde cero, para principiantes hasta avanzados.
-- [Comunidad](https://somoscandelaypicapica.mx/#comunidad): La vida social y rumbera de la escuela.
+## Secciones del sitio (en el orden en que aparecen en la página)
+- [Nuestras clases](https://somoscandelaypicapica.mx/#curso): Clases de salsa desde cero, con los 3 pasos para empezar: elegir horario, apartar lugar y bailar.
+- [Comunidad](https://somoscandelaypicapica.mx/#comunidad): La vida social y rumbera de la escuela; cada clase termina en un social.
+- [Horarios y precios](https://somoscandelaypicapica.mx/#precios): Cartelera de horarios, fechas de inicio y precios, con las formas de apartar tu lugar y los datos de transferencia.
 - [Reseñas](https://somoscandelaypicapica.mx/#resenas): Opiniones de alumnos, con promedio de 5.0/5 estrellas.
-- [Horarios y precios](https://somoscandelaypicapica.mx/#precios): Cartelera de horarios y precios disponibles.
-- [Sucursales](https://somoscandelaypicapica.mx/#sucursales): Direcciones, horarios y mapas.
 - [Preguntas frecuentes](https://somoscandelaypicapica.mx/#faq): Respuestas a las dudas más comunes antes de la primera clase.
+- [Sucursales](https://somoscandelaypicapica.mx/#sucursales): Direcciones, horarios y mapas de Mixcoac y Azcapotzalco, con selector de sucursal. Enlaces directos: [#sucursal-mixcoac](https://somoscandelaypicapica.mx/#sucursal-mixcoac) y [#sucursal-azcapotzalco](https://somoscandelaypicapica.mx/#sucursal-azcapotzalco).
 
 ## Cursos y precios
 - Planes mensuales de salsa para principiantes (desde cero, solo o en pareja), por sucursal en la página de horarios:
   - Los planes incluyen 5 clases en horarios de fines de semana y 8 clases en horarios entre semana.
-   - Mixcoac (últimos inicios del año, ordenados por fecha):
-     - Sábados 12:00-1:30 PM (inicia 14 nov 2026, 5 clases): Individual $1,200 MXN · Dos personas $2,200 MXN.
-     - Domingos 11:00 AM-12:30 PM (inicia 15 nov 2026, 5 clases): Individual $1,200 MXN · Dos personas $2,200 MXN.
-     - Lunes y Miércoles 8:00-9:30 PM (inicia 16 nov 2026, 8 clases): Individual $1,400 MXN · En pareja $2,400 MXN.
-     - Martes y Jueves 8:00-9:30 PM (inicia 17 nov 2026, 8 clases): Individual $1,400 MXN · En pareja $2,400 MXN.
-   - Azcapotzalco:
-     - Martes y Jueves 8:00-9:30 PM (8 clases): Individual $1,400 MXN · En pareja $2,400 MXN.
-- Taller Baile para Fiestas (Mixcoac, Lunes y Miércoles 7:00-8:00 PM, 8 clases): Individual $1,300 MXN · En pareja $2,200 MXN.
-- Promo El Buen Fin: 50% de descuento en los planes mensuales de principiantes, válido hasta el 14 de noviembre de 2026 (no aplica al plan en pareja).
-- Formas de pago: pago en línea con Mercado Pago (tarjeta, Oxxo o transferencia; disponible en la sección de horarios para todos los planes mensuales de principiantes, envía comprobante por correo), o pago directo en sucursal.
+  - Próximos inicios (enero de 2027):
+    - Mixcoac:
+      - Sábados 12:00-1:30 PM (inicia 9 ene 2027, 5 clases): Individual $1,100 MXN · En pareja $2,000 MXN.
+      - Domingos 11:00 AM-12:30 PM (inicia 10 ene 2027, 5 clases): Individual $1,100 MXN · En pareja $2,000 MXN.
+      - Lunes y Miércoles 8:00-9:30 PM (inicia 11 ene 2027, 8 clases): Individual $1,400 MXN · En pareja $2,400 MXN.
+      - Martes y Jueves 8:00-9:30 PM (inicia 12 ene 2027, 8 clases): Individual $1,400 MXN · En pareja $2,400 MXN.
+    - Azcapotzalco:
+      - Martes y Jueves 8:00-9:30 PM (inicia 12 ene 2027, 8 clases): Individual $1,400 MXN · En pareja $2,400 MXN.
+- Taller Baile para Fiestas (Mixcoac, Lunes y Miércoles 7:00-8:00 PM, inicia 11 ene 2027, 8 clases): Individual $1,300 MXN · En pareja $2,200 MXN.
+- Todos los precios son mensuales y están en pesos mexicanos (MXN).
+- Formas de pago para apartar tu lugar: Oxxo, transferencia bancaria, tarjeta de crédito o pago directo en sucursal. Los datos de la cuenta para transferencia están en la sección de horarios y precios; el comprobante se envía por WhatsApp.
 - Para apartar un lugar: escribir por WhatsApp al +52 55 7938 8566.
 
 ## Sucursales
@@ -30,6 +31,11 @@
 - Dirección: Av. Revolución 918, Sta. Cruz Atoyac, C.P. 03310, CDMX, México.
 - Horarios de planes mensuales: Lunes y Miércoles 8:00-9:30 PM · Martes y Jueves 8:00-9:30 PM · Sábados 12:00-1:30 PM · Domingos 11:00 AM-12:30 PM.
 - Mapa: https://www.google.com/maps/place/Somos+Candela+y+Pica+Pica/@19.3735666,-99.1903206,17z
+
+### Azcapotzalco
+- Dirección: Calle Castilla Ote. 69B, San Rafael, Azcapotzalco, 02010 Ciudad de México, CDMX.
+- Horarios de planes mensuales: Martes y Jueves 8:00-9:30 PM.
+- Mapa: https://maps.google.com/maps?q=Calle%20Castilla%20Ote.%2069B%2C%20San%20Rafael%2C%20Azcapotzalco%2C%2002010%20Ciudad%20de%20M%C3%A9xico
 
 ## Información clave
 - No es necesario llevar pareja: las clases son grupales.

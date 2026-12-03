@@ -1,140 +1,142 @@
 "use client"
 
-import { MapPin, Clock, Phone, ExternalLink } from "lucide-react"
-import { useScrollReveal, useStaggerReveal } from "@/hooks/use-scroll-reveal"
+import { useEffect, useState } from "react"
+import { ArrowUpRight } from "lucide-react"
+import Reveal from "@/components/reveal"
 
-interface LocationInfo {
+interface Branch {
+  id: "mixcoac" | "azcapotzalco"
   name: string
   address: string
-  hours: string
-  monthlyHours?: string
-  phone: string
-  mapUrl: string
+  hours: { days: string; time: string }[]
 }
 
-const locations: LocationInfo[] = [
+const BRANCHES: Branch[] = [
   {
+    id: "mixcoac",
     name: "Mixcoac",
-    address: "Av. Revolución 918, Sta. Cruz Atoyac, C.P. 03310, CDMX, México.",
-    hours:
-      "Planes mensuales: Lun y Mié 8:00-9:30 PM · Mar y Jue 8:00-9:30 PM · Sáb 12:00-1:30 PM · Dom 11:00 AM-12:30 PM",
-    phone: "55 7938 8566",
-    mapUrl:
-      "https://maps.google.com/maps?q=Av.%20Revoluci%C3%B3n%20918%2C%20Santa%20Cruz%20Atoyac%2C%20Mexico%20City&output=embed",
+    address: "Av. Revolución 918, Sta. Cruz Atoyac, C.P. 03310, CDMX",
+    hours: [
+      { days: "Lunes y miércoles", time: "8:00 – 9:30 PM" },
+      { days: "Martes y jueves", time: "8:00 – 9:30 PM" },
+      { days: "Sábados", time: "12:00 – 1:30 PM" },
+      { days: "Domingos", time: "11:00 AM – 12:30 PM" },
+    ],
+  },
+  {
+    id: "azcapotzalco",
+    name: "Azcapotzalco",
+    address: "Calle Castilla Ote. 69B, San Rafael, Azcapotzalco, 02010 Ciudad de México, CDMX",
+    hours: [{ days: "Martes y jueves", time: "8:00 – 9:30 PM" }],
   },
 ]
 
+const mapUrl = (address: string) =>
+  `https://maps.google.com/maps?q=${encodeURIComponent(address)}`
+
 export default function LocationsSection() {
-  const { ref: headerRef, isVisible: headerVisible } = useScrollReveal()
-  const { containerRef: cardsRef, visibleItems } = useStaggerReveal(locations.length, {
-    threshold: 0.1,
-  })
+  const [activeId, setActiveId] = useState<Branch["id"]>("mixcoac")
+  const branch = BRANCHES.find((b) => b.id === activeId) ?? BRANCHES[0]
+
+  // Permite enlazar a una sucursal desde otras secciones (#sucursal-azcapotzalco)
+  useEffect(() => {
+    const syncFromHash = () => {
+      const match = BRANCHES.find((b) => window.location.hash === `#sucursal-${b.id}`)
+      if (match) setActiveId(match.id)
+    }
+    syncFromHash()
+    window.addEventListener("hashchange", syncFromHash)
+    return () => window.removeEventListener("hashchange", syncFromHash)
+  }, [])
 
   return (
-    <section id="sucursales" className="relative scroll-mt-24 overflow-hidden bg-card py-20 md:py-28">
-      <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-primary/15 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-secondary/15 blur-3xl" />
-      <div className="relative mx-auto max-w-7xl px-4">
-        {/* Header */}
-        <div
-          ref={headerRef}
-          className={`text-center mb-14 md:mb-16 transition-all duration-700 ease-out ${
-            headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
-          <p className="text-sm uppercase tracking-[0.25em] text-secondary font-semibold mb-3">
-            Sucursales
+    <section id="sucursales" className="relative scroll-mt-16 overflow-hidden bg-ink py-24 text-white md:py-32">
+      {/* Anclas para enlazar directo a cada sucursal */}
+      {BRANCHES.map((b) => (
+        <span key={b.id} id={`sucursal-${b.id}`} className="absolute top-0 scroll-mt-16" aria-hidden="true" />
+      ))}
+      <div aria-hidden="true" className="bg-persiana pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="bg-grain pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay" />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
+        <Reveal>
+          <p className="inline-block -rotate-2 font-brush text-2xl text-[hsl(43_90%_62%)]">
+            Nuestras sucursales
           </p>
-          <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl font-bold text-foreground text-balance">
-            <span className="font-dancing text-4xl md:text-6xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Encuéntranos
+          <h2 className="display mt-3 text-5xl text-balance md:text-6xl">
+            La pista{" "}
+            <span className="inline-block -rotate-2 font-brush text-[0.88em] text-[hsl(355_85%_62%)]">
+              te espera
             </span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
-            Un espacio disenado para que vivas la mejor experiencia de baile.
-          </p>
-        </div>
 
-        {/* Location cards */}
-        <div ref={cardsRef} className="flex flex-col gap-6">
-          {locations.map((location, index) => (
-            <div
-              key={location.name}
-              className={`group grid overflow-hidden rounded-3xl border border-foreground/10 bg-background transition-all duration-500 ease-out hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/15 md:grid-cols-[1fr_minmax(320px,42%)] ${
-                visibleItems[index] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-              }`}
+          {/* Selector de sucursal */}
+          <div role="tablist" aria-label="Sucursal" className="mt-8 inline-flex rounded-full border border-white/20 p-1">
+            {BRANCHES.map((b) => (
+              <button
+                key={b.id}
+                role="tab"
+                aria-selected={b.id === activeId}
+                onClick={() => setActiveId(b.id)}
+                className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+                  b.id === activeId ? "bg-primary text-white" : "text-white/70 hover:text-white"
+                }`}
+              >
+                {b.name}
+              </button>
+            ))}
+          </div>
+
+          <p className="mt-6 text-lg text-white/75">{branch.address}</p>
+
+          <dl className="mt-8 space-y-2.5 text-sm">
+            {branch.hours.map((h) => (
+              <div key={h.days} className="flex justify-between gap-6 border-b border-white/15 pb-2.5">
+                <dt className="text-white/65">{h.days}</dt>
+                <dd className="tabular-nums">{h.time}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <a
+              href="https://wa.me/525579388566"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
             >
-              <div className="flex flex-col justify-center gap-5 p-6 md:p-10">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/15">
-                    <MapPin size={18} className="text-primary" />
-                  </span>
-                  <h3 className="font-dancing text-4xl text-foreground md:text-5xl">
-                    {location.name}
-                  </h3>
-                </div>
+              Apartar mi lugar
+            </a>
+            <a
+              href={mapUrl(branch.address)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline-light"
+            >
+              Cómo llegar
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
+          <p className="mt-6 text-sm text-white/65">
+            O llámanos al{" "}
+            <a href="tel:+525579388566" className="text-white link-underline">
+              55 7938 8566
+            </a>
+          </p>
+        </Reveal>
 
-                <div className="flex flex-col gap-3 text-sm text-muted-foreground">
-                  <p className="flex items-start gap-2.5">
-                    <MapPin size={15} className="mt-0.5 shrink-0 text-primary" />
-                    {location.address}
-                  </p>
-                  <p className="flex items-start gap-2.5">
-                    <Clock size={15} className="mt-0.5 shrink-0 text-primary" />
-                    {location.hours}
-                  </p>
-                  {location.monthlyHours && (
-                    <p className="flex items-start gap-2.5">
-                      <Clock size={15} className="mt-0.5 shrink-0 text-primary" />
-                      {location.monthlyHours}
-                    </p>
-                  )}
-                  <p className="flex items-start gap-2.5">
-                    <Phone size={15} className="mt-0.5 shrink-0 text-primary" />
-                    <a
-                      href={`tel:${location.phone.replace(/\s/g, "")}`}
-                      className="transition-colors hover:text-foreground"
-                    >
-                      {location.phone}
-                    </a>
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-3">
-                  <a
-                    href={location.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-5 py-2.5 text-sm font-semibold text-primary transition-all hover:bg-primary hover:text-primary-foreground"
-                  >
-                    Como llegar
-                    <ExternalLink size={14} />
-                  </a>
-                  <a
-                    href={`tel:${location.phone.replace(/\s/g, "")}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-foreground/15 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-foreground/35"
-                  >
-                    Llamar
-                  </a>
-                </div>
-              </div>
-
-              <div className="relative min-h-[280px] md:min-h-0">
-                <iframe
-                  src={location.mapUrl}
-                  width="100%"
-                  height="100%"
-                  className="absolute inset-0 h-full w-full"
-                  style={{ border: 0, filter: "grayscale(20%) contrast(1.05)" }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title={`Mapa ${location.name}`}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
+        <Reveal delay={150} className="relative aspect-[4/3] rotate-1 overflow-hidden rounded-2xl border-[6px] border-[hsl(40_80%_99%)] bg-card shadow-2xl lg:aspect-square">
+          <iframe
+            key={branch.id}
+            src={`${mapUrl(branch.address)}&output=embed`}
+            className="absolute inset-0 h-full w-full"
+            style={{ border: 0, filter: "sepia(25%) saturate(80%)" }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title={`Mapa de la sucursal ${branch.name}`}
+          />
+        </Reveal>
       </div>
     </section>
   )

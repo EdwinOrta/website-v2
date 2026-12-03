@@ -2,22 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  .mask-fade-x {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  }
-  .bg-grain {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 180px 180px;
-  }
-}
+/*
+  Dirección visual: elegante con calle cubana.
+  Paleta original (crema, carmesí, oro), titulares en serif de cartel,
+  acentos de rótulo pintado a brocha, mosaicos hidráulicos, persianas
+  y fotos pegadas con cinta.
+*/
 
 @layer base {
   :root {
+    /* Paleta original: crema, carmesí, oro y ámbar */
     --background: 40 65% 95%;
     --foreground: 15 40% 13%;
     --card: 40 80% 99%;
@@ -29,6 +23,8 @@
     --secondary: 43 85% 42%;
     --secondary-foreground: 0 0% 100%;
     --gold: 39 85% 40%;
+    --ink: 15 35% 10%;
+    --paper: 40 65% 95%;
     --muted: 38 45% 89%;
     --muted-foreground: 20 15% 38%;
     --accent: 35 90% 48%;
@@ -43,7 +39,7 @@
     --chart-3: 35 90% 48%;
     --chart-4: 20 15% 38%;
     --chart-5: 40 65% 95%;
-    --radius: 0.75rem;
+    --radius: 1rem;
   }
 }
 
@@ -59,87 +55,95 @@
     @apply bg-background text-foreground antialiased;
   }
   ::selection {
-    @apply bg-primary/40 text-white;
+    background: hsl(var(--primary) / 0.15);
   }
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: hsl(40 55% 92%);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: hsl(355 72% 45%);
-    border-radius: 8px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: hsl(355 72% 35%);
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
   }
 }
 
-.font-dancing {
-  font-family: var(--font-dancing-script);
+@layer components {
+  /* Titulares en serif, sin mayúsculas forzadas */
+  .display {
+    @apply font-serif font-normal leading-[1.04] tracking-[-0.015em];
+  }
+  /* Palabra acento con trazo de brocha, como un rótulo pintado a mano */
+  .display em {
+    @apply inline-block -rotate-2 font-brush font-normal not-italic text-primary;
+    font-size: 0.88em;
+  }
+  .eyebrow {
+    @apply inline-block -rotate-2 font-brush text-xl text-secondary;
+  }
+
+  /* Foto pegada con cinta, como en una pared de La Habana */
+  .taped {
+    @apply relative bg-card p-2 shadow-[0_10px_30px_-12px_rgba(60,20,10,0.35)] md:p-3;
+  }
+  .taped::before {
+    content: "";
+    @apply absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 -rotate-3 bg-[hsl(43_85%_60%/0.75)];
+  }
+
+  /* Calcomanía */
+  .sticker {
+    @apply inline-flex items-center justify-center rounded-full bg-secondary px-4 py-2 font-brush text-lg text-white shadow-md;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground hover:bg-[hsl(355_75%_40%)];
+  }
+  .btn-ink {
+    @apply btn bg-foreground text-background hover:bg-foreground/85;
+  }
+  .btn-outline {
+    @apply btn border border-foreground/15 hover:border-foreground/40;
+  }
+  .btn-outline-light {
+    @apply btn border border-white/40 text-white hover:bg-white/10;
+  }
+  .btn-light {
+    @apply btn bg-white text-foreground hover:bg-white/90;
+  }
+
+  .link-underline {
+    @apply underline decoration-1 underline-offset-4 transition-colors hover:decoration-2;
+  }
 }
 
-/* Fix: con bg-clip-text (texto gradiente) y fuentes decorativas las colas
-   de las letras salen del box y los bordes se ven cortados; el padding
-   amplía el area del gradiente y el margen negativo compensa el layout */
-.bg-clip-text {
-  padding-left: 0.18em;
-  padding-right: 0.18em;
-  margin-left: -0.18em;
-  margin-right: -0.18em;
+@layer utilities {
+  /* Mosaico hidráulico cubano (losetas de cemento) */
+  .bg-mosaico {
+    background-color: hsl(40 65% 95%);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23D51F30'%3E%3Cpath d='M0 0H20A20 20 0 0 1 0 20Z'/%3E%3Cpath d='M80 0V20A20 20 0 0 1 60 0Z'/%3E%3Cpath d='M0 80V60A20 20 0 0 1 20 80Z'/%3E%3Cpath d='M80 80H60A20 20 0 0 1 80 60Z'/%3E%3Cpath d='M40 27L53 40L40 53L27 40Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23C69410' stroke-width='3'%3E%3Cpath d='M40 12L68 40L40 68L12 40Z'/%3E%3Cpath d='M40 0V7M40 73V80M0 40H7M73 40H80'/%3E%3C/g%3E%3Ccircle cx='40' cy='40' r='4' fill='%23FBF5EA'/%3E%3C/svg%3E");
+    background-size: 56px 56px;
+  }
+  /* Persiana cubana: listones horizontales */
+  .bg-persiana {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      hsl(0 0% 100% / 0.05) 0 2px,
+      transparent 2px 14px
+    );
+  }
+  /* Textura de pared pintada */
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
 }
 
 /* ---------- Animaciones ---------- */
-
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  animation: marquee 22s linear infinite;
-}
-
-.animate-marquee-slow {
-  animation: marquee 30s linear infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(1.5deg); }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-@keyframes float-delay {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(-1.5deg); }
-}
-
-.animate-float-delay {
-  animation: float-delay 5s ease-in-out infinite;
-}
-
-@keyframes kenburns {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.1) translateY(-1.5%); }
-}
-
-.animate-kenburns {
-  animation: kenburns 24s ease-in-out infinite alternate;
-}
-
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-.animate-shimmer {
-  animation: shimmer 2.5s ease-in-out infinite;
-}
 
 @keyframes slide-down {
   0% { transform: translateY(-100%); opacity: 0; }
@@ -147,68 +151,35 @@
 }
 
 .animate-slide-down {
-  animation: slide-down 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slide-down 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes countdown-tick {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.08); }
-  100% { transform: scale(1); }
+  0% { transform: translateY(-2px); opacity: 0.6; }
+  100% { transform: translateY(0); opacity: 1; }
 }
 
 .animate-tick {
-  animation: countdown-tick 0.4s ease-out;
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 24px 0 hsl(355 85% 55% / 0.35); }
-  50% { box-shadow: 0 0 44px 6px hsl(355 85% 55% / 0.55); }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
-@keyframes sway {
-  0%, 100% { transform: rotate(-0.8deg); }
-  50% { transform: rotate(0.8deg); }
-}
-
-.animate-sway {
-  animation: sway 7s ease-in-out infinite;
-}
-
-.animate-sway-slow {
-  animation: sway 9.5s ease-in-out infinite reverse;
-}
-
-@keyframes equalize {
-  0%, 100% { transform: scaleY(0.35); }
-  50% { transform: scaleY(1); }
-}
-
-.animate-equalize {
-  animation: equalize 1s ease-in-out infinite;
+  animation: countdown-tick 0.3s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-marquee-slow,
-  .animate-float,
-  .animate-float-delay,
-  .animate-kenburns,
-  .animate-shimmer,
-  .animate-pulse-glow,
-  .animate-sway,
-  .animate-sway-slow,
-  .animate-equalize {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-tick {
     animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
 /* Sin JavaScript (o con JS bloqueado), las secciones con animación de
-   entrada no deben quedarse invisidas: se muestran estáticas. */
-html.no-js .opacity-0 {
+   entrada no deben quedarse invisibles: se muestran estáticas. */
+html.no-js .reveal {
   opacity: 1 !important;
   transform: none !important;
 }

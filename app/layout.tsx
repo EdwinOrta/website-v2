@@ -1,23 +1,27 @@
 import type { Metadata, Viewport } from 'next'
-import { DM_Sans, Outfit, Dancing_Script } from 'next/font/google'
+import { Inter, DM_Serif_Display, Kaushan_Script } from 'next/font/google'
 import { GoogleAnalytics } from '@next/third-parties/google'
 
 import './globals.css'
 
-const dmSans = DM_Sans({
+// Serif de cartel para titulares, sans limpia para el texto y una
+// brocha de rótulo pintado a mano para los acentos.
+const body = Inter({
   subsets: ['latin'],
-  variable: '--font-dm-sans',
+  variable: '--font-body',
 })
 
-const outfit = Outfit({
+const accent = DM_Serif_Display({
   subsets: ['latin'],
-  variable: '--font-outfit',
+  variable: '--font-accent',
+  weight: '400',
 })
 
-const dancingScript = Dancing_Script({
-  variable: "--font-dancing-script",
-  subsets: ["latin"],
-});
+const brush = Kaushan_Script({
+  subsets: ['latin'],
+  variable: '--font-brush',
+  weight: '400',
+})
 
 const SITE_URL = 'https://somoscandelaypicapica.mx'
 const SITE_NAME = 'Somos Candela y Pica Pica'
@@ -57,7 +61,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#d62e1f',
+  themeColor: '#d51f30',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -71,7 +75,7 @@ export default function RootLayout({
   return (
     <html
       lang="es-MX"
-      className={`no-js ${dmSans.variable} ${outfit.variable} ${dancingScript.variable}`}
+      className={`no-js ${body.variable} ${accent.variable} ${brush.variable}`}
     >
       <body className="font-sans antialiased">
         {/* Quitar "no-js" apenas exista JS: si no se ejecuta (JS bloqueado o

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
-import { PROMO_ACTIVE, PROMO_END_DATE } from "@/lib/promo"
+import { PROMO_ACTIVE, PROMO_END_DATE, PROMO_DISCOUNT, PROMO_LABEL } from "@/lib/promo"
 
 function getTimeRemaining(endDate: Date) {
   const now = new Date()
@@ -20,37 +20,24 @@ function pad(n: number) {
   return String(n).padStart(2, "0")
 }
 
-function CountdownDigit({ value, label, compact = false }: { value: string; label?: string; compact?: boolean }) {
-  const prevValue = useRef(value)
-  const [tick, setTick] = useState(false)
+const END_LABEL = PROMO_END_DATE.toLocaleDateString("es-MX", { day: "numeric", month: "long" })
 
-  useEffect(() => {
-    if (prevValue.current !== value) {
-      setTick(true)
-      prevValue.current = value
-      const t = setTimeout(() => setTick(false), 400)
-      return () => clearTimeout(t)
-    }
-  }, [value])
-
+function Unit({ value, label, compact }: { value: number; label: string; compact: boolean }) {
+  const text = pad(value)
   return (
-    <div className="flex flex-col items-center gap-0.5">
+    <span className="flex items-baseline gap-1">
       <span
-        className={`
-          relative bg-black/25 rounded-lg flex items-center justify-center
-          font-bold text-white tabular-nums shadow-lg shadow-black/20 border border-white/25
-          ${compact ? "w-7 h-7 text-xs" : "w-11 h-11 md:w-14 md:h-14 text-lg md:text-2xl"}
-          ${tick ? "animate-tick" : ""}
-        `}
+        key={text}
+        className={`animate-tick font-semibold tabular-nums ${
+          compact ? "text-sm" : "text-xl"
+        }`}
       >
-        {value}
+        {text}
       </span>
-      {!compact && (
-        <span className="text-[10px] md:text-xs text-white/70 uppercase tracking-wider font-medium">
-          {label}
-        </span>
-      )}
-    </div>
+      <span className="text-xs text-white/60">
+        {label}
+      </span>
+    </span>
   )
 }
 
@@ -82,84 +69,37 @@ export default function PromoBanner() {
 
   if (!PROMO_ACTIVE || time.expired) return null
 
+  const units = (
+    <>
+      <Unit value={time.days} label="d" compact={isSticky} />
+      <Unit value={time.hours} label="h" compact={isSticky} />
+      <Unit value={time.minutes} label="m" compact={isSticky} />
+      <Unit value={time.seconds} label="s" compact={isSticky} />
+    </>
+  )
+
   return (
     <>
       <div ref={sentinelRef} className="h-0" />
 
       <section
         id="promo"
-        className={`
-          sticky top-16 z-40 overflow-hidden
-          bg-gradient-to-r from-[hsl(355,78%,26%)] via-primary to-[hsl(40,85%,40%)]
-          transition-[height,box-shadow] duration-300 ease-out
-          ${mounted ? "animate-slide-down" : "opacity-0 -translate-y-full"}
-          ${isSticky ? "h-12 shadow-lg shadow-black/40" : "h-[160px] md:h-[112px]"}
-        `}
+        aria-label={`Promoción ${PROMO_LABEL}`}
+        className={`sticky top-16 z-40 bg-primary text-primary-foreground transition-[padding] duration-300 ${
+          mounted ? "animate-slide-down" : "-translate-y-full opacity-0"
+        } ${isSticky ? "py-2" : "py-5"}`}
       >
-        {/* Animated shimmer overlay */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-        </div>
-
-        <div
-          className={`absolute left-4 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-accent transition-opacity duration-300 ${
-            isSticky ? "opacity-0" : "opacity-70 animate-pulse"
-          }`}
-        />
-        <div
-          className={`absolute right-4 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-accent transition-opacity duration-300 ${
-            isSticky ? "opacity-0" : "opacity-70 animate-pulse"
-          }`}
-        />
-
-        {/* Capa expandida (cuando no esta fija) */}
-        <div
-          className={`absolute inset-0 transition-opacity duration-300 ease-out ${
-            isSticky ? "opacity-0" : "opacity-100"
-          }`}
-        >
-          <div className="mx-auto max-w-5xl h-full px-4 flex items-center justify-center gap-3 md:gap-8 flex-col md:flex-row">
-            <div className="text-center md:text-left">
-              <p className="font-bold tracking-wide leading-tight text-white text-base md:text-lg">
-                <span className="text-[hsl(45,100%,68%)]">¡EL BUEN FIN!</span> · <span className="text-[hsl(45,100%,68%)]">50%</span> de descuento
-              </p>
-              <p className="text-white/80 text-xs md:text-sm font-medium mt-0.5">
-                La oferta termina el 14 de noviembre:
-              </p>
-            </div>
-            <div className="hidden md:block w-px h-6 bg-white/30" />
-            <div className="flex items-center gap-1.5 md:gap-3 md:items-start">
-              <CountdownDigit value={pad(time.days)} label="Dias" />
-              <span className="font-light text-white/50 text-xl md:text-2xl md:mt-3">:</span>
-              <CountdownDigit value={pad(time.hours)} label="Hrs" />
-              <span className="font-light text-white/50 text-xl md:text-2xl md:mt-3">:</span>
-              <CountdownDigit value={pad(time.minutes)} label="Min" />
-              <span className="font-light text-white/50 text-xl md:text-2xl md:mt-3">:</span>
-              <CountdownDigit value={pad(time.seconds)} label="Seg" />
-            </div>
-          </div>
-        </div>
-
-        {/* Capa compacta (cuando esta fija) */}
-        <div
-          className={`absolute inset-0 transition-opacity duration-300 ease-out ${
-            isSticky ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <div className="mx-auto max-w-5xl h-full px-4 flex items-center justify-center gap-3 md:gap-8">
-            <p className="font-bold tracking-wide leading-tight text-white text-xs md:text-sm">
-              <span className="text-[hsl(45,100%,68%)]">¡EL BUEN FIN!</span> · <span className="text-[hsl(45,100%,68%)]">50%</span> de descuento
-            </p>
-            <div className="hidden md:block w-px h-5 bg-white/30" />
-            <div className="flex items-center gap-1.5">
-              <CountdownDigit value={pad(time.days)} compact />
-              <span className="font-light text-white/50 text-xs">:</span>
-              <CountdownDigit value={pad(time.hours)} compact />
-              <span className="font-light text-white/50 text-xs">:</span>
-              <CountdownDigit value={pad(time.minutes)} compact />
-              <span className="font-light text-white/50 text-xs">:</span>
-              <CountdownDigit value={pad(time.seconds)} compact />
-            </div>
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 sm:flex-row md:px-8">
+          <p className={`text-center sm:text-left ${isSticky ? "text-xs" : "text-sm md:text-base"}`}>
+            <span className="font-medium">
+              {PROMO_LABEL} · {Math.round(PROMO_DISCOUNT * 100)}% de descuento
+            </span>
+            {!isSticky && (
+              <span className="mt-0.5 block text-white/75">Termina el {END_LABEL}.</span>
+            )}
+          </p>
+          <div className="flex items-baseline gap-4" aria-live="off">
+            {units}
           </div>
         </div>
       </section>

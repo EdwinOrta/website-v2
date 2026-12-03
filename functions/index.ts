@@ -30,7 +30,7 @@ const CATALOG: Record<string, CatalogItem> = {
   "tall-sabados-ind": { title: "Plan Mensual · Sábados 12:00-2:00 PM · Mixcoac · Individual", base: 1200 },
   "tall-sabados-par": { title: "Plan Mensual · Sábados 12:00-2:00 PM · Mixcoac · En pareja", base: 2200 },
   "tall-domingos-ind": { title: "Plan Mensual · Domingos 11:00 AM-12:30 PM · Mixcoac · Individual", base: 1200 },
-  "tall-domingos-dos": { title: "Plan Mensual · Domingos 11:00 AM-12:30 PM · Mixcoac · Dos personas", base: 2200 },
+  "tall-domingos-dos": { title: "Plan Mensual · Domingos 11:00 AM-12:30 PM · Mixcoac · En Pareja", base: 2200 },
   "tall-lunes-ind": { title: "Plan Mensual · Lunes y Miércoles 8:00-9:30 PM · Mixcoac · Individual", base: 1400 },
   "tall-lunes-par": { title: "Plan Mensual · Lunes y Miércoles 8:00-9:30 PM · Mixcoac · En pareja", base: 2400 },
   "tall-martes-ind": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Mixcoac · Individual", base: 1400 },
@@ -39,7 +39,7 @@ const CATALOG: Record<string, CatalogItem> = {
   // --- Plan mensual Solo Principiantes (desde CERO) ---
 
   "prin-sabados-ind": { title: "Plan Mensual Solo Principiantes · Sábados 12:00-1:30 PM · Mixcoac · Individual", base: 1200 },
-  "prin-sabados-dos": { title: "Plan Mensual Solo Principiantes · Sábados 12:00-1:30 PM · Mixcoac · Dos personas", base: 2200 },
+  "prin-sabados-dos": { title: "Plan Mensual Solo Principiantes · Sábados 12:00-1:30 PM · Mixcoac · En Pareja", base: 2200 },
 
   // --- Planes mensuales Azcapotzalco ---
   "azca-martes8-ind": { title: "Plan Mensual · Martes y Jueves 8:00-9:30 PM · Azcapotzalco · Individual", base: 1400 },

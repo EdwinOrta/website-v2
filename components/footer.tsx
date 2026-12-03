@@ -1,17 +1,6 @@
-"use client"
-
-import { Instagram, Facebook, Music2, Youtube, MessageCircle } from "lucide-react"
+import { Instagram, Facebook, Music2, Youtube } from "lucide-react"
 import Image from "next/image"
-import { useScrollReveal } from "@/hooks/use-scroll-reveal"
-
-const links = [
-  { label: "Nuestro Curso", href: "#curso" },
-  { label: "Comunidad", href: "#comunidad" },
-  { label: "Reseñas", href: "#resenas" },
-  { label: "Horarios y Precios", href: "#precios" },
-  { label: "Sucursales", href: "#sucursales" },
-  { label: "Preguntas Frecuentes", href: "#faq" },
-]
+import TileBand from "@/components/tile-band"
 
 const socials = [
   { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/somoscandelaypicapica/" },
@@ -21,123 +10,50 @@ const socials = [
 ]
 
 export default function Footer() {
-  const { ref, isVisible } = useScrollReveal({ threshold: 0.1 })
-
   return (
-    <footer className="bg-[hsl(15,35%,10%)]">
-      <div className="h-1 bg-gradient-to-r from-primary via-accent to-secondary" />
-      <div
-        ref={ref}
-        className={`mx-auto max-w-7xl px-4 py-14 transition-all duration-700 ease-out md:py-16 ${
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        }`}
-      >
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.2fr_1fr]">
-          {/* Brand */}
-          <div>
-            <a href="/" className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/30">
-                <Image
-                  src="/logo.webp?v=2"
-                  alt="Somos Candela y Pica Pica"
-                  width={60}
-                  height={60}
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <span className="flex flex-col leading-none">
-                <span className="font-dancing text-2xl text-[hsl(38,50%,96%)]">Somos Candela</span>
-                <span className="-mt-0.5 font-dancing text-xl bg-gradient-to-r from-accent to-[hsl(45,100%,70%)] bg-clip-text text-transparent">
-                  y Pica Pica
-                </span>
+    <footer className="bg-ink text-white">
+      <TileBand />
+      <div className="mx-auto max-w-6xl px-5 py-12 md:px-8">
+        <div className="flex flex-col items-center gap-8 text-center md:flex-row md:items-start md:justify-between md:text-left">
+          <div className="max-w-sm">
+            <a href="#inicio" className="inline-flex items-center gap-3">
+              <Image
+                src="/logo.webp?v=2"
+                alt="Somos Candela y Pica Pica"
+                width={40}
+                height={40}
+                className="h-10 w-10 rounded-full bg-white object-contain"
+              />
+              <span className="font-serif text-xl">
+                Somos Candela{" "}
+                <span className="font-brush text-[hsl(43_90%_62%)]">y Pica Pica</span>
               </span>
             </a>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[hsl(38,25%,78%)]">
+            <p className="mt-4 text-sm leading-relaxed text-white/65">
               La escuela de baile donde el ritmo, la comunidad y la pasión se encuentran. Ven y
               siente la salsa.
             </p>
-            <div className="mt-6 flex gap-3">
-              {socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[hsl(38,25%,80%)] transition-all hover:border-accent hover:bg-accent hover:text-[hsl(15,35%,10%)]"
-                  aria-label={s.label}
-                >
-                  <s.icon size={17} />
-                </a>
-              ))}
-            </div>
           </div>
 
-          {/* Links */}
-          <div>
-            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-[hsl(38,50%,96%)]">
-              Enlaces
-            </h2>
-            <ul className="flex flex-col gap-2.5">
-              {links.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    className="text-sm text-[hsl(38,25%,78%)] transition-colors hover:text-accent"
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Locations */}
-          <div>
-            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-[hsl(38,50%,96%)]">
-              Sucursales
-            </h2>
-            <ul className="flex flex-col gap-4 text-sm text-[hsl(38,25%,78%)]">
-              <li>
-                <p className="font-semibold text-[hsl(38,50%,96%)]">Mixcoac</p>
-                <p className="leading-relaxed">Av. Revolución 918, Sta. Cruz Atoyac, CDMX</p>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-[hsl(38,50%,96%)]">
-              Contacto
-            </h2>
-            <ul className="flex flex-col gap-3 text-sm text-[hsl(38,25%,78%)]">
-              <li>
-                <a
-                  href="tel:+525579388566"
-                  className="transition-colors hover:text-[hsl(38,50%,96%)]"
-                >
-                  +52 55 7938 8566
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://wa.me/525579388566"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-semibold text-accent transition-colors hover:text-[hsl(45,100%,70%)]"
-                >
-                  <MessageCircle size={15} />
-                  Escríbenos por WhatsApp
-                </a>
-              </li>
-            </ul>
+          <div className="flex gap-2">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <s.icon size={18} />
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center border-t border-white/15">
-          <p className="text-xs text-[hsl(38,25%,70%)] mt-6">
-            © 2026 Somos Candela y Pica Pica. Todos los derechos reservados.
-          </p>
-        </div>
+        <p className="mt-10 border-t border-white/15 pt-6 text-center text-xs text-white/50 md:text-left">
+          © 2026 Somos Candela y Pica Pica
+        </p>
       </div>
     </footer>
   )

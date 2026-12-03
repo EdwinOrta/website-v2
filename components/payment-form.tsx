@@ -44,7 +44,7 @@ function variantSlug(label: string): string {
   const known: Record<string, string> = {
     Individual: "ind",
     "En pareja": "par",
-    "Dos personas": "dos",
+    "Pareja": "dos",
     Pareja: "par",
   }
   if (known[label]) return known[label]
@@ -126,15 +126,15 @@ export default function PaymentForm({ open, onClose, rows, title, noPromo, locat
       aria-label="Apartar tu lugar con Mercado Pago"
     >
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/50"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative h-[85dvh] w-full max-w-md overflow-y-auto rounded-3xl border border-foreground/10 bg-card p-5 shadow-2xl sm:h-auto sm:max-h-[92vh] md:p-8">
+      <div className="relative h-[85dvh] w-full max-w-md overflow-y-auto rounded-2xl bg-card p-5 sm:h-auto sm:max-h-[92vh] md:p-8">
         <button
           onClick={onClose}
           aria-label="Cerrar"
-          className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-foreground/10 bg-background text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center border border-foreground/20 bg-background text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
         >
           <X size={16} />
         </button>
@@ -142,17 +142,14 @@ export default function PaymentForm({ open, onClose, rows, title, noPromo, locat
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-secondary">
           Apartar tu lugar
         </p>
-        <h3 className="mt-1 font-serif text-2xl font-bold text-foreground md:text-3xl">
-          Paga con{" "}
-          <span className="font-dancing text-3xl md:text-4xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Mercado Pago
-          </span>
+        <h3 className="display mt-2 text-4xl">
+          Paga con <em className="text-primary">Mercado Pago</em>
         </h3>
         {title && (
           <p className="mt-1.5 text-sm font-medium text-muted-foreground">{title}</p>
         )}
         {location && (
-          <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-xs font-bold text-primary">
+          <p className="mt-3 inline-flex items-center gap-1.5 border border-foreground px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em]">
             <MapPin size={13} className="shrink-0" />
             Solo en la sucursal de {location}
           </p>
@@ -194,7 +191,7 @@ export default function PaymentForm({ open, onClose, rows, title, noPromo, locat
                       </p>
                     )}
                     <label
-                  className={`flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 transition-all ${
+                  className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-all ${
                     r.productId === productId
                       ? "border-primary bg-primary/10"
                       : "border-foreground/10 bg-background hover:border-primary/40"
@@ -209,7 +206,7 @@ export default function PaymentForm({ open, onClose, rows, title, noPromo, locat
                       setProductId(r.productId ?? "")
                       setTierIdx(0)
                     }}
-                    className="h-4 w-4 shrink-0 accent-[hsl(355,75%,48%)]"
+                    className="h-4 w-4 shrink-0 accent-[hsl(356,68%,42%)]"
                   />
                   <span className="text-sm">
                     <span
@@ -242,14 +239,14 @@ export default function PaymentForm({ open, onClose, rows, title, noPromo, locat
                     type="button"
                     key={p.label}
                     onClick={() => setTierIdx(i)}
-                    className={`rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition-all ${
+                    className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all ${
                       i === tierIdx
                         ? "border-primary bg-primary/10 text-foreground"
                         : "border-foreground/10 bg-background text-muted-foreground hover:border-primary/40"
                     }`}
                   >
                     {p.label}
-                    <span className="mt-0.5 block font-serif text-base font-bold text-primary">
+                    <span className="mt-0.5 block text-base font-semibold tabular-nums text-foreground">
                       {formatMXN(price)}
                     </span>
                     {rowPromo && (
@@ -275,7 +272,7 @@ export default function PaymentForm({ open, onClose, rows, title, noPromo, locat
               minLength={3}
               maxLength={80}
               placeholder="Ej. Ana Martínez"
-              className="rounded-2xl border border-foreground/15 bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="rounded-xl border border-foreground/15 bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
           </label>
 
@@ -290,20 +287,20 @@ export default function PaymentForm({ open, onClose, rows, title, noPromo, locat
               onChange={(e) => setEmail(e.target.value)}
               required
               placeholder="tucorreo@ejemplo.com"
-              className="rounded-2xl border border-foreground/15 bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="rounded-xl border border-foreground/15 bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
           </label>
 
           {/* Total */}
-          <div className="flex items-center justify-between rounded-2xl bg-background px-4 py-3">
+          <div className="flex items-center justify-between rounded-xl bg-background px-4 py-3">
             <span className="text-sm text-muted-foreground">Total a pagar</span>
-            <span className="font-serif text-xl font-bold text-primary">{formatMXN(total)}</span>
+            <span className="font-serif text-3xl tabular-nums">{formatMXN(total)}</span>
           </div>
 
           {error && (
             <p
               role="alert"
-              className="rounded-2xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-medium text-primary"
+              className="rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-medium text-primary"
             >
               {error}
             </p>
@@ -312,7 +309,7 @@ export default function PaymentForm({ open, onClose, rows, title, noPromo, locat
           <button
             type="submit"
             disabled={submitting || !row}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/25 transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-primary disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? <Loader2 size={16} className="animate-spin" /> : <CreditCard size={16} />}
             {submitting ? "Redirigiendo a Mercado Pago…" : "Pagar con Mercado Pago"}

@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { Calendar, CreditCard, MapPin, MessageCircle, Sparkles } from "lucide-react"
-import { useScrollReveal, useStaggerReveal } from "@/hooks/use-scroll-reveal"
+import { CreditCard } from "lucide-react"
+import Reveal from "@/components/reveal"
 import { PROMO_DISCOUNT, isPromoActive } from "@/lib/promo"
 import PaymentForm from "@/components/payment-form"
 
@@ -63,11 +63,11 @@ const programs: Program[] = [
         days: "Sábados",
         time: "12:00 PM – 1:30 PM",
         branch: "Mixcoac",
-        startDate: "14 nov 2026",
+        startDate: "9 ene 2027",
         productId: "prin-sabados",
         prices: [
-          { label: "Individual", value: 1200 },
-          { label: "Dos personas", value: 2200 },
+          { label: "Individual", value: 1100 },
+          { label: "En pareja", value: 2000 },
         ],
         group: "Sábados",
         groupPriceLabel: "Costo mensual",
@@ -76,11 +76,11 @@ const programs: Program[] = [
         days: "Domingos",
         time: "11:00 AM – 12:30 PM",
         branch: "Mixcoac",
-        startDate: "15 nov 2026",
+        startDate: "10 ene 2027",
         productId: "tall-domingos",
         prices: [
-          { label: "Individual", value: 1200 },
-          { label: "Dos personas", value: 2200 },
+          { label: "Individual", value: 1100 },
+          { label: "En pareja", value: 2000 },
         ],
         group: "Domingos",
         groupPriceLabel: "Costo mensual",
@@ -90,7 +90,7 @@ const programs: Program[] = [
         days: "Lunes y Miércoles",
         time: "8:00 PM – 9:30 PM",
         branch: "Mixcoac",
-        startDate: "16 nov 2026",
+        startDate: "11 ene 2027",
         productId: "tall-lunes",
         prices: TALLER_PRICES,
         group: "Lunes y Miércoles",
@@ -100,7 +100,7 @@ const programs: Program[] = [
         days: "Martes y Jueves",
         time: "8:00 PM – 9:30 PM",
         branch: "Mixcoac",
-        startDate: "17 nov 2026",
+        startDate: "12 ene 2027",
         productId: "tall-martes",
         prices: TALLER_PRICES,
         group: "Martes y Jueves",
@@ -111,6 +111,7 @@ const programs: Program[] = [
         days: "Martes y Jueves",
         time: "8:00 PM – 9:30 PM",
         branch: "Azcapotzalco",
+        startDate: "12 ene 2027",
         productId: "azca-martes8",
         prices: TALLER_PRICES,
         group: "Martes y Jueves",
@@ -131,6 +132,7 @@ const programs: Program[] = [
         days: "Lunes y Miércoles",
         time: "7:00 PM – 8:00 PM",
         branch: "Mixcoac",
+        startDate: "11 ene 2027",
         productId: "fiestas-lunes",
         prices: [
           { label: "Individual", value: 1300 },
@@ -167,7 +169,7 @@ const programs: Program[] = [
         time: "9:30 PM – 10:30 PM",
         branch: "Mixcoac",
         productId: "cub-lunes9",
-        prices: [{ label: "Pareja", value: 1400, accent: true }],
+        prices: [{ label: "En Pareja", value: 1400, accent: true }],
         group: "Lunes y Miércoles",
         groupPriceLabel: "Costo mensual",
       },
@@ -176,7 +178,7 @@ const programs: Program[] = [
         time: "7:00 PM – 8:00 PM",
         branch: "Mixcoac",
         productId: "cub-viernes",
-        prices: [{ label: "Pareja", value: 1200, accent: true }],
+        prices: [{ label: "En Pareja", value: 1200, accent: true }],
         group: "Viernes",
         groupPriceLabel: "Costo mensual",
       },
@@ -185,7 +187,7 @@ const programs: Program[] = [
         time: "1:00 PM – 2:00 PM",
         branch: "Mixcoac",
         productId: "cub-domingo",
-        prices: [{ label: "Pareja", value: 1200, accent: true }],
+        prices: [{ label: "En Pareja", value: 1200, accent: true }],
         group: "Domingos",
         groupPriceLabel: "Costo mensual",
       },
@@ -227,241 +229,127 @@ function classesCountLabel(days: string): string | null {
 }
 
 export default function PricingSection() {
-  const { ref: asideRef, isVisible: asideVisible } = useScrollReveal()
   const visiblePrograms = programs.filter((p) => !p.hidden)
-  const { containerRef: listRef, visibleItems } = useStaggerReveal(visiblePrograms.length, {
-    threshold: 0.1,
-  })
   const promoOn = isPromoActive()
   const [payTarget, setPayTarget] = useState<Program | null>(null)
 
   return (
-    <section id="precios" className="relative scroll-mt-24 overflow-hidden bg-background py-20 md:py-28">
-      <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-primary/15 blur-3xl" />
-      <div className="pointer-events-none absolute -top-24 -right-32 h-96 w-96 rounded-full bg-secondary/15 blur-3xl" />
+    <section id="precios" className="scroll-mt-16 py-24 md:py-32">
+      <div className="mx-auto max-w-4xl px-5 md:px-8">
+        <Reveal className="text-center">
+          <p className="eyebrow">Horarios y costos</p>
+          <h2 className="display mt-3 text-5xl text-balance md:text-6xl">
+            Elige tu <em>horario</em>
+          </h2>
+          <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
+            Talleres mensuales con clases dinámicas y divertidas. Todos los precios en MXN.
+          </p>
+        </Reveal>
 
-      <div className="relative mx-auto max-w-7xl px-4">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Columna informativa */}
-          <div
-            ref={asideRef}
-            className={`transition-all duration-700 ease-out lg:sticky lg:top-24 lg:col-span-4 lg:self-start ${
-              asideVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-            }`}
-          >
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-secondary">
-              Horarios y costos
-            </p>
-            <h2 className="mt-3 font-serif text-3xl font-bold text-foreground text-balance md:text-5xl">
-              Elige el horario de tu  {" "}
-              <span className="font-dancing text-4xl md:text-6xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                preferencia
-              </span>
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-              Talleres mensuales, con clases súper dinámicas, divertidas y una metodología que no falla. 
-            </p>
-
-            <a
-              href="https://wa.me/525579388566"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-6 py-3 text-sm font-semibold text-primary transition-all hover:bg-primary hover:text-primary-foreground"
-            >
-              <MessageCircle size={16} />
-              ¿No sabes cuál elegir? Pregunta
-            </a>
-          </div>
-
-          {/* Cartelera de horarios */}
-          <div ref={listRef} className="flex flex-col gap-8 lg:col-span-8">
-            {visiblePrograms.map((program, index) => (
-              <div
+        <div className="mt-14 space-y-6">
+          {visiblePrograms.map((program) => {
+            const programPromo = promoOn && !program.noPromo
+            return (
+              <Reveal
+                as="article"
                 key={program.id}
-                className={`group relative overflow-hidden rounded-3xl border border-foreground/10 bg-card/60 p-6 shadow-xl shadow-black/5 backdrop-blur-sm transition-all duration-700 ease-out md:p-8 ${
-                  visibleItems[index] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-                }`}
+                className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_18px_40px_-28px_rgba(60,20,10,0.45)]"
               >
-                <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-primary via-accent to-secondary transition-transform duration-500 group-hover:scale-x-100" />
-
-                {/* Encabezado del programa */}
-                <div className="border-b border-dashed border-foreground/15 pb-5">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="font-dancing text-3xl leading-tight text-foreground md:text-4xl">
-                      {program.title}
-                    </h3>
-                    {program.isNew && (
-                      <span className="inline-flex animate-pulse items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[11px] font-bold uppercase tracking-[0.15em] text-white shadow-lg shadow-accent/40">
-                        <Sparkles size={13} />
-                        ¡Nuevo Taller!
-                      </span>
-                    )}
-                    {program.location && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.15em] text-secondary ring-1 ring-secondary/30">
-                        <MapPin size={13} />
-                        Solo en {program.location}
-                      </span>
-                    )}
-                  </div>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                      {program.subtitle}
+                {/* Cabecera de mosaico, como el zócalo de una casa habanera */}
+                <div aria-hidden="true" className="bg-mosaico h-5 border-b-[3px] border-primary" />
+                <div className="p-6 md:p-10">
+                <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-serif text-3xl md:text-4xl">{program.title}</h3>
+                      {program.isNew && (
+                        <span className="sticker -rotate-6 px-3 py-0.5 text-base">
+                          ¡Nuevo!
+                        </span>
+                      )}
+                      {programPromo && (
+                        <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-medium text-primary-foreground">
+                          {Math.round(PROMO_DISCOUNT * 100)}% desc.
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                      {program.description}
                     </p>
-                    <span className="text-foreground/25">•</span>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      {program.priceLabel}
-                    </p>
-                    {promoOn && !program.noPromo && (
-                      <span className="inline-flex items-center rounded-full bg-[hsl(45,90%,55%,0.25)] px-2 py-0.5 text-[10px] font-bold tracking-wide text-[hsl(35,90%,32%)]">
-                        {Math.round(PROMO_DISCOUNT * 100)}% DESC
-                      </span>
-                    )}
                   </div>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                    {program.description}
-                  </p>
-                </div>
+                  <a
+                    href="https://wa.me/525579388566"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary shrink-0"
+                  >
+                    Reservar
+                  </a>
+                </header>
 
-                {/* Cartelera: horarios agrupados por día */}
-                <div className="divide-y divide-dashed divide-foreground/10">
+                <ul className="mt-8 divide-y divide-border border-t border-border">
                   {program.rows.map((row, index) => {
                     const prev = index > 0 ? program.rows[index - 1] : null
                     const showBranch = !!row.branch && (!prev || prev.branch !== row.branch)
-                    const showGroupHeader =
-                      !!row.group &&
-                      (!prev || prev.branch !== row.branch || prev.group !== row.group)
-                    const groupStartDate = row.group
-                      ? program.rows.find(
-                          (r) => r.group === row.group && r.branch === row.branch && r.startDate,
-                        )?.startDate
-                      : undefined
-                    const classesLabel = classesCountLabel(row.days)
+                    const startDate =
+                      row.startDate ??
+                      (row.group
+                        ? program.rows.find(
+                            (r) => r.group === row.group && r.branch === row.branch && r.startDate,
+                          )?.startDate
+                        : undefined)
+                    const meta = [classesCountLabel(row.days), startDate && `Inicia ${startDate}`]
+                      .filter(Boolean)
+                      .join(" · ")
                     return (
-                      <div key={`${row.branch ?? ""} ${row.days} ${row.time}`}>
+                      <li key={`${row.branch ?? ""} ${row.days} ${row.time}`}>
                         {showBranch && (
-                          <div className="flex items-center gap-2 pt-5">
-                            <MapPin size={15} className="shrink-0 text-primary" />
-                            <p className="text-sm font-bold uppercase tracking-[0.2em] text-secondary">
-                              {row.branch}
+                          <p className="pb-1 pt-5 font-brush text-lg text-secondary">
+                            {row.branch}
+                          </p>
+                        )}
+                        <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+                          <div>
+                            <p className="font-medium">
+                              {row.days}
+                              <span className="font-normal text-muted-foreground"> · {row.time}</span>
                             </p>
+                            {meta && <p className="mt-0.5 text-xs text-muted-foreground">{meta}</p>}
                           </div>
-                        )}
-                        {showGroupHeader && (
-                          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pt-4">
-                            <div className="flex flex-wrap items-baseline gap-x-3">
-                              <p className="font-dancing text-3xl leading-none text-primary">
-                                {row.group}
-                              </p>
-                              {groupStartDate && (
-                                <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-secondary">
-                                  <Calendar size={13} className="shrink-0" />
-                                  Inicia {groupStartDate}
-                                </span>
-                              )}
-                            </div>
-                            {row.groupPriceLabel && (
-                              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                                {row.groupPriceLabel}
-                              </span>
-                            )}
+                          <div className="flex gap-6 sm:text-right">
+                            {row.prices.map((price) => (
+                              <div key={price.label}>
+                                <p className="text-xs text-muted-foreground">{price.label}</p>
+                                <p className="font-serif text-lg tabular-nums text-primary">
+                                  {programPromo && (
+                                    <span className="mr-1.5 text-xs font-normal text-muted-foreground line-through">
+                                      {formatCurrency(price.value)}
+                                    </span>
+                                  )}
+                                  {formatCurrency(
+                                    programPromo
+                                      ? Math.round(price.value * (1 - PROMO_DISCOUNT))
+                                      : price.value,
+                                  )}
+                                </p>
+                              </div>
+                            ))}
                           </div>
-                        )}
-                        <div
-                          className={`flex flex-col gap-2 md:flex-row md:items-center md:gap-6 ${
-                            showGroupHeader ? "pb-4 pt-3" : "py-4"
-                          }`}
-                        >
-                      <div className="shrink-0 md:w-56">
-                        <p className="font-dancing text-2xl leading-none text-foreground">
-                          {row.group === row.days ? row.time : row.days}
-                        </p>
-                        {classesLabel && (
-                          <p className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                            <Calendar size={12} className="shrink-0 text-secondary" />
-                            {classesLabel}
-                          </p>
-                        )}
-                      </div>
-                      <div className="shrink-0 md:w-52">
-                        {row.group !== row.days && (
-                          <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary">
-                            {row.time}
-                          </p>
-                        )}
-                        {row.location && (
-                          <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
-                            <span className="flex items-center gap-1">
-                              <MapPin size={11} className="shrink-0 text-primary" />
-                              {row.location}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                      <div className="flex flex-1 flex-col gap-1 md:items-end">
-                        {row.prices.map((price) => (
-                          <div key={price.label} className="flex items-baseline gap-2">
-                            <span className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                              {price.label}
-                            </span>
-                            {promoOn && !program.noPromo && (
-                              <span className="text-xs font-semibold text-muted-foreground line-through opacity-60">
-                                {formatCurrency(price.value)}
-                              </span>
-                            )}
-                            <span
-                              className={`font-serif text-lg font-bold ${
-                                price.accent ? "text-secondary" : "text-primary"
-                              }`}
-                            >
-                              {formatCurrency(
-                                promoOn && !program.noPromo
-                                  ? Math.round(price.value * (1 - PROMO_DISCOUNT))
-                                  : price.value
-                              )}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                      </div>
-                    </div>
+                        </div>
+                      </li>
                     )
                   })}
-                </div>
+                </ul>
 
-                {/* CTA único del programa */}
-                <div className="flex flex-col gap-3 border-t border-dashed border-foreground/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    ¿Tienes dudas? Escríbenos y te ayudamos a apartar tu lugar.
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                {/*   <button
-                      onClick={() => setPayTarget(program)}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-secondary px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-secondary/25 transition-all hover:brightness-110"
-                    >
-                      <CreditCard size={14} />
-                      Pagar con Mercado Pago
-                    </button>  */}
-                    <a
-                      href="https://wa.me/525579388566"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-primary/25 transition-all hover:brightness-110"
-                    >
-                      <MessageCircle size={14} />
-                      Reservar
-                    </a>
-                  </div>
+                {/* <button onClick={() => setPayTarget(program)} className="btn-outline mt-6">
+                  <CreditCard size={15} />
+                  Pagar con Mercado Pago
+                </button> */}
                 </div>
-              </div>
-            ))}
-          </div>
+              </Reveal>
+            )
+          })}
         </div>
-
-        <p className="mx-auto mt-10 max-w-lg text-center text-sm leading-relaxed text-muted-foreground">
-          Todos los planes son mensuales. Todos los precios son en MXN.{" "}
-          Puedes apartar tu lugar pagando en Oxxo, realizando una transferencia bancaria, con
-          tarjetas de crédito o pagando directo en nuestra sucursal.
-        </p>
       </div>
 
       {/* Modal de pago con Mercado Pago (todos los cursos) */}

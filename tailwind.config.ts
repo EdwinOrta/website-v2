@@ -11,8 +11,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-dm-sans)'],
-        serif: ['var(--font-outfit)'],
+        sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-accent)', 'Georgia', 'serif'],
+        brush: ['var(--font-brush)', 'cursive'],
       },
       colors: {
         background: 'hsl(var(--background) / <alpha-value>)',
@@ -42,6 +43,8 @@ const config: Config = {
           foreground: 'hsl(var(--accent-foreground) / <alpha-value>)',
         },
         gold: 'hsl(var(--gold) / <alpha-value>)',
+        ink: 'hsl(var(--ink) / <alpha-value>)',
+        paper: 'hsl(var(--paper) / <alpha-value>)',
         destructive: {
           DEFAULT: 'hsl(var(--destructive) / <alpha-value>)',
           foreground: 'hsl(var(--destructive-foreground) / <alpha-value>)',

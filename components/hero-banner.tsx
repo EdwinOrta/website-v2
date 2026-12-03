@@ -1,114 +1,84 @@
-"use client"
-
-import {
-  ChevronDown,
-  ArrowRight,
-  MapPin,
-  CalendarDays,
-  Sparkles,
-  Clock,
-} from "lucide-react"
-import { useScrollReveal } from "@/hooks/use-scroll-reveal"
-
-const facts = [
-  { icon: MapPin, label: "1 sucursal", detail: "Mixcoac" },
-  { icon: CalendarDays, label: "6 horarios", detail: "cada semana" },
-  { icon: Clock, label: "Multiples horarios", detail: "para todos" },
-  { icon: Sparkles, label: "Sin experiencia", detail: "ni pareja necesaria" },
-]
+import { ArrowRight } from "lucide-react"
+import TileBand from "@/components/tile-band"
 
 export default function HeroBanner() {
-  const { ref: contentRef, isVisible } = useScrollReveal({ threshold: 0.1 })
-
   return (
-    <section id="inicio" className="relative h-svh min-h-[640px] w-full overflow-hidden bg-black">
-      {/* Video de fondo a pantalla completa */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="absolute inset-0 h-full w-full object-cover"
-        poster="/hero-poster-19s.webp"
-        preload="auto"
+    <>
+      <section
+        id="inicio"
+        className="relative flex h-[calc(100svh-2.25rem)] min-h-[600px] w-full items-end overflow-hidden bg-black text-white"
       >
-        <source src="/video-home-19s.mp4" type="video/mp4" />
-      </video>
-
-      {/* Velo de legibilidad: base oscura + densidad extra hacia el fondo */}
-      <div className="absolute inset-0 bg-black/35" />
-      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" />
-
-      {/* Content */}
-      <div className="relative z-10 mx-auto flex h-full max-w-4xl flex-col items-center justify-center px-4 py-24 text-center">
-        <div
-          ref={contentRef}
-          className={`w-full transition-all duration-1000 ease-out ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
+        {/* Video de fondo a pantalla completa */}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 h-full w-full object-cover"
+          poster="/hero-poster-19s.webp"
+          preload="auto"
+          aria-hidden="true"
         >
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-4 py-1.5 backdrop-blur-md">
-            <span className="text-[11px] md:text-sm font-semibold uppercase tracking-[0.25em] text-background/90">
-              Escuela de baile <br /> ¡Terrorificamente increible!
+          <source src="/video-home-19s.mp4" type="video/mp4" />
+        </video>
+
+        {/* Velo de legibilidad con un tinte cálido */}
+        <div className="absolute inset-0 bg-[hsl(15_35%_10%/0.35)]" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[hsl(15_35%_8%/0.85)] to-transparent" />
+        <div className="bg-grain pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay" />
+
+        {/* Calcomanía con el lema del logo */}
+        <div className="absolute right-6 top-24 z-10 hidden rotate-6 md:block lg:right-16 lg:top-32">
+          <div className="flex h-36 w-36 flex-col items-center justify-center rounded-full border-2 border-dashed border-white/50 bg-primary text-center shadow-xl lg:h-44 lg:w-44">
+            <span className="font-brush text-2xl leading-tight lg:text-3xl">De cero</span>
+            <span className="text-[10px] uppercase tracking-[0.3em] text-white/80">a la</span>
+            <span className="font-brush text-2xl leading-tight text-[hsl(43_90%_62%)] lg:text-3xl">
+              pista
             </span>
           </div>
+        </div>
 
-          <h1 className="font-serif text-4xl font-bold leading-[1.05] text-balance sm:text-5xl lg:text-7xl">
-            <span className="text-background">Somos Candela</span>
-            <br />
-            <span className="font-dancing text-5xl sm:text-6xl lg:text-8xl bg-gradient-to-r from-[hsl(355,95%,70%)] via-[hsl(20,95%,62%)] to-[hsl(45,100%,60%)] bg-clip-text text-transparent">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-14 md:px-8 md:pb-20">
+          <p className="inline-block -rotate-2 font-brush text-2xl text-[hsl(43_90%_62%)]">
+            Escuela de salsa · Mixcoac y Azcapotzalco
+          </p>
+          <h1 className="display mt-3 text-[3.4rem] text-balance sm:text-7xl lg:text-8xl">
+            Somos Candela{" "}
+            <span className="inline-block -rotate-2 font-brush text-[0.82em] text-[hsl(355_85%_62%)]">
               y Pica Pica
             </span>
           </h1>
-
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-background/85 md:text-xl">
-            Olvida el mito de{" "}
-            <span className="font-semibold text-background">“tengo dos pies izquierdos”</span>{" "}
-            y comienza a bailar.
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-white/85">
+            Olvida el mito de “tengo dos pies izquierdos”. Empieza desde cero, sin pareja, y sal
+            bailando.
           </p>
-
-          <a
-            href="#precios"
-            className="group mt-8 inline-flex items-center justify-center gap-4 rounded-2xl bg-primary px-6 py-4 shadow-xl shadow-black/30 transition-all hover:-translate-y-0.5 hover:brightness-110"
-          >
-            <div className="flex flex-col items-center gap-2">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <span className="shrink-0 rounded-full bg-[hsl(45,90%,55%,0.3)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[hsl(45,100%,72%)]">
-                  ¡Nuevos horarios!
-                </span>
-                <span className="text-sm font-medium text-white md:text-base">
-                  Empieza desde CERO y aprende a bailar
-                </span>
-              </div>
-            </div>
-            <ArrowRight
-              size={20}
-              className="shrink-0 text-white transition-transform group-hover:translate-x-1"
-            />
-          </a>
-
-          {/* Fact bar */}
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 border-t border-white/20 pt-5 sm:flex-row sm:flex-wrap">
-            {facts.map((fact) => (
-              <div key={fact.label} className="flex items-center gap-2.5">
-                <fact.icon size={17} className="shrink-0 text-background" />
-                <p className="text-sm text-background/70">
-                  <span className="font-bold text-background">{fact.label}</span>
-                  <span className="hidden md:inline"> · {fact.detail}</span>
-                </p>
-              </div>
-            ))}
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a href="#precios" className="btn-primary">
+              Ver horarios
+              <ArrowRight size={16} />
+            </a>
+            <a
+              href="https://wa.me/525579388566"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-white/85 link-underline decoration-white/40 hover:text-white"
+            >
+              Escríbenos por WhatsApp
+            </a>
           </div>
+          <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/75">
+            <span className="text-white/50">Sucursales:</span>
+            <a href="#sucursal-mixcoac" className="link-underline decoration-white/40 hover:text-white">
+              Mixcoac
+            </a>
+            <span aria-hidden="true" className="text-white/30">·</span>
+            <a href="#sucursal-azcapotzalco" className="link-underline decoration-white/40 hover:text-white">
+              Azcapotzalco
+            </a>
+          </p>
         </div>
-      </div>
-
-      <button
-        onClick={() => document.getElementById("curso")?.scrollIntoView({ behavior: "smooth" })}
-        className="absolute bottom-6 right-6 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/20 text-background backdrop-blur-md transition-colors hover:bg-white/30"
-        aria-label="Scroll hacia abajo"
-      >
-        <ChevronDown size={20} className="animate-bounce" />
-      </button>
-    </section>
+      </section>
+      <TileBand />
+    </>
   )
 }
