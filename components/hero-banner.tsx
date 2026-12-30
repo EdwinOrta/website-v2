@@ -39,20 +39,20 @@ export default function HeroBanner() {
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-14 md:px-8 md:pb-20">
-          <p className="inline-block -rotate-2 font-brush text-2xl text-[hsl(43_90%_62%)]">
+          <p className="hero-in inline-block -rotate-2 font-brush text-2xl text-[hsl(43_90%_62%)]" style={{ "--i": 0 } as React.CSSProperties}>
             Escuela de salsa · Mixcoac y Azcapotzalco
           </p>
-          <h1 className="display mt-3 text-[3.4rem] text-balance sm:text-7xl lg:text-8xl">
+          <h1 className="display hero-in mt-3 text-[3.4rem] text-balance sm:text-7xl lg:text-8xl" style={{ "--i": 1 } as React.CSSProperties}>
             Somos Candela{" "}
             <span className="inline-block -rotate-2 font-brush text-[0.82em] text-[hsl(355_85%_62%)]">
               y Pica Pica
             </span>
           </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-white/85">
+          <p className="hero-in mt-6 max-w-md text-lg leading-relaxed text-white/85" style={{ "--i": 2 } as React.CSSProperties}>
             Olvida el mito de “tengo dos pies izquierdos”. Empieza desde cero, sin pareja, y sal
             bailando.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="hero-in mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ "--i": 3 } as React.CSSProperties}>
             <a href="#precios" className="btn-primary">
               Ver horarios
               <ArrowRight size={16} />

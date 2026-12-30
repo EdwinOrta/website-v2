@@ -190,7 +190,7 @@ export default function PaymentForm({ open, onClose, rows, title, noPromo, locat
                       </p>
                     )}
                     <label
-                  className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-all ${
+                  className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-[border-color,background-color,color,box-shadow] duration-150 ${
                     r.productId === productId
                       ? "border-primary bg-primary/10"
                       : "border-foreground/10 bg-background hover:border-primary/40"
@@ -238,7 +238,7 @@ export default function PaymentForm({ open, onClose, rows, title, noPromo, locat
                     type="button"
                     key={p.label}
                     onClick={() => setTierIdx(i)}
-                    className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all ${
+                    className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-[border-color,background-color,color,box-shadow] duration-150 ${
                       i === tierIdx
                         ? "border-primary bg-primary/10 text-foreground"
                         : "border-foreground/10 bg-background text-muted-foreground hover:border-primary/40"

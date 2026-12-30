@@ -66,14 +66,14 @@ export default function FaqSection() {
                 <h3>
                   <button
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-6 py-5 text-left"
+                    className="group flex w-full items-center justify-between gap-6 py-5 text-left"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                   >
-                    <span className="font-serif text-lg md:text-xl">{faq.question}</span>
+                    <span className="font-serif text-lg transition-colors duration-150 group-hover:text-primary md:text-xl">{faq.question}</span>
                     <Plus
                       size={18}
-                      className={`shrink-0 text-primary transition-transform duration-300 ${
+                      className={`shrink-0 text-primary transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
                         isOpen ? "rotate-45" : ""
                       }`}
                     />
@@ -81,8 +81,8 @@ export default function FaqSection() {
                 </h3>
                 <div
                   id={panelId}
-                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
                   <div className="overflow-hidden">

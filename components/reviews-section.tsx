@@ -32,7 +32,7 @@ export default function ReviewsSection() {
         <div className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
           {reviews.map((review, i) => (
             <Reveal key={review.name} delay={i * 100}>
-              <figure className={`taped p-7 md:p-8 ${review.tilt}`}>
+              <figure className={`taped taped-lift p-7 md:p-8 ${review.tilt}`}>
                 <span aria-hidden="true" className="block font-serif text-6xl leading-none text-primary">
                   “
                 </span>

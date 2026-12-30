@@ -38,14 +38,14 @@ export default function CommunityGallery() {
         <div className="mt-16 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4 md:gap-x-7">
           {photos.map((photo, i) => (
             <Reveal key={photo.src} delay={i * 80}>
-              <figure className={`taped text-foreground ${photo.tilt}`}>
+              <figure className={`group/photo taped taped-lift text-foreground ${photo.tilt}`}>
                 <div className="relative aspect-[3/4] overflow-hidden">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
                     sizes="(max-width: 768px) 50vw, 25vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover/photo:scale-105"
                   />
                 </div>
                 <figcaption className="pt-2 text-center font-brush text-base md:text-lg">

@@ -71,7 +71,7 @@ export default function Navbar() {
             <ul className="flex items-center gap-7 text-sm">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="opacity-75 transition-opacity hover:opacity-100">
+                  <a href={link.href} className="opacity-75 transition-opacity duration-150 hover:opacity-100">
                     {link.label}
                   </a>
                 </li>
@@ -91,7 +91,7 @@ export default function Navbar() {
 
           <button
             onClick={() => setIsOpen((open) => !open)}
-            className="-mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
+            className="-mr-2 flex h-11 w-11 items-center justify-center transition-transform duration-150 ease-out active:scale-90 lg:hidden"
             aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={isOpen}
           >
@@ -102,7 +102,7 @@ export default function Navbar() {
 
       {/* Menú móvil: se abre de derecha a izquierda y sus opciones entran en cascada */}
       <div
-        className={`fixed inset-0 z-[45] flex h-dvh flex-col bg-background pt-16 transition-[clip-path,visibility] duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none lg:hidden ${
+        className={`fixed inset-0 z-[45] flex h-dvh flex-col bg-background pt-16 transition-[clip-path,visibility] duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none lg:hidden ${
           isOpen
             ? "visible [clip-path:inset(0_0_0_0)]"
             : "invisible [clip-path:inset(0_0_0_100%)]"
@@ -117,7 +117,7 @@ export default function Navbar() {
                 className={`border-b border-border transition-[opacity,transform] motion-reduce:transition-none ${
                   isOpen
                     ? "translate-x-0 opacity-100 duration-500 ease-out"
-                    : "translate-x-8 opacity-0 duration-200 ease-in"
+                    : "translate-x-8 opacity-0 duration-200 ease-out"
                 }`}
                 style={{
                   // Entran de arriba hacia abajo desde la derecha y salen en orden inverso
@@ -145,7 +145,7 @@ export default function Navbar() {
           className={`px-5 pb-8 transition-[opacity,transform] motion-reduce:transition-none ${
             isOpen
               ? "translate-x-0 opacity-100 duration-500 ease-out"
-              : "translate-x-8 opacity-0 duration-200 ease-in"
+              : "translate-x-8 opacity-0 duration-200 ease-out"
           }`}
           style={{ transitionDelay: isOpen ? `${200 + navLinks.length * 60}ms` : "0ms" }}
         >

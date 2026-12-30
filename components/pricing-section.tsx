@@ -24,8 +24,6 @@ interface ScheduleRow {
   branch?: string
   /** Subgrupo dentro de una tarjeta (ej. día de la semana: "Lunes y Miércoles"). */
   group?: string
-  /** Etiqueta de precio del subgrupo (ej. "Costo mensual"). */
-  groupPriceLabel?: string
 }
 
 interface Program {
@@ -70,7 +68,6 @@ const programs: Program[] = [
           { label: "En pareja", value: 2000 },
         ],
         group: "Sábados",
-        groupPriceLabel: "Costo mensual",
       },
       {
         days: "Domingos",
@@ -83,7 +80,6 @@ const programs: Program[] = [
           { label: "En pareja", value: 2000 },
         ],
         group: "Domingos",
-        groupPriceLabel: "Costo mensual",
       },
 
       {
@@ -94,7 +90,6 @@ const programs: Program[] = [
         productId: "tall-lunes",
         prices: TALLER_PRICES,
         group: "Lunes y Miércoles",
-        groupPriceLabel: "Costo mensual",
       },
       {
         days: "Martes y Jueves",
@@ -104,7 +99,6 @@ const programs: Program[] = [
         productId: "tall-martes",
         prices: TALLER_PRICES,
         group: "Martes y Jueves",
-        groupPriceLabel: "Costo mensual",
       },
       // Azcapotzalco
       {
@@ -115,7 +109,6 @@ const programs: Program[] = [
         productId: "azca-martes8",
         prices: TALLER_PRICES,
         group: "Martes y Jueves",
-        groupPriceLabel: "Costo mensual",
       },
     ],
   },
@@ -139,7 +132,6 @@ const programs: Program[] = [
           { label: "En pareja", value: 2200 },
         ],
         group: "Lunes y Miércoles",
-        groupPriceLabel: "Costo mensual",
       },
     ],
   },
@@ -162,7 +154,6 @@ const programs: Program[] = [
         productId: "cub-lunes7",
         prices: [{ label: "Pareja", value: 1400, accent: true }],
         group: "Lunes y Miércoles",
-        groupPriceLabel: "Costo mensual",
       },
       {
         days: "Lunes y Miércoles",
@@ -171,7 +162,6 @@ const programs: Program[] = [
         productId: "cub-lunes9",
         prices: [{ label: "En Pareja", value: 1400, accent: true }],
         group: "Lunes y Miércoles",
-        groupPriceLabel: "Costo mensual",
       },
       {
         days: "Viernes",
@@ -180,7 +170,6 @@ const programs: Program[] = [
         productId: "cub-viernes",
         prices: [{ label: "En Pareja", value: 1200, accent: true }],
         group: "Viernes",
-        groupPriceLabel: "Costo mensual",
       },
       {
         days: "Domingos",
@@ -189,7 +178,6 @@ const programs: Program[] = [
         productId: "cub-domingo",
         prices: [{ label: "En Pareja", value: 1200, accent: true }],
         group: "Domingos",
-        groupPriceLabel: "Costo mensual",
       },
     ],
   },

@@ -15,31 +15,16 @@
     --background: 40 65% 95%;
     --foreground: 15 40% 13%;
     --card: 40 80% 99%;
-    --card-foreground: 15 40% 13%;
-    --popover: 40 80% 99%;
-    --popover-foreground: 15 40% 13%;
     --primary: 355 75% 48%;
     --primary-foreground: 0 0% 100%;
     --secondary: 43 85% 42%;
-    --secondary-foreground: 0 0% 100%;
-    --gold: 39 85% 40%;
     --ink: 15 35% 10%;
-    --paper: 40 65% 95%;
     --muted: 38 45% 89%;
     --muted-foreground: 20 15% 38%;
-    --accent: 35 90% 48%;
-    --accent-foreground: 20 40% 12%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
     --border: 36 45% 84%;
-    --input: 36 45% 82%;
-    --ring: 355 75% 48%;
-    --chart-1: 355 75% 48%;
-    --chart-2: 43 85% 42%;
-    --chart-3: 35 90% 48%;
-    --chart-4: 20 15% 38%;
-    --chart-5: 40 65% 95%;
-    --radius: 1rem;
+
+    /* Curvas de motion */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   }
 }
 
@@ -86,28 +71,41 @@
     @apply absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 -rotate-3 bg-[hsl(43_85%_60%/0.75)];
   }
 
+  /* Las fotos se enderezan un poco al pasar el cursor: el giro vive en `rotate`
+     para no pisar el `rotate-*` de Tailwind (que usa transform). */
+  .taped-lift {
+    transition: translate 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .taped-lift:hover {
+      translate: 0 -4px;
+      box-shadow: 0 18px 36px -14px rgba(60, 20, 10, 0.4);
+    }
+  }
+
   /* Calcomanía */
   .sticker {
     @apply inline-flex items-center justify-center rounded-full bg-secondary px-4 py-2 font-brush text-lg text-white shadow-md;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium;
+    transition-property: background-color, border-color, color, transform;
+    transition-duration: 160ms;
+    transition-timing-function: ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+    transition-timing-function: var(--ease-out);
   }
   .btn-primary {
     @apply btn bg-primary text-primary-foreground hover:bg-[hsl(355_75%_40%)];
-  }
-  .btn-ink {
-    @apply btn bg-foreground text-background hover:bg-foreground/85;
   }
   .btn-outline {
     @apply btn border border-foreground/15 hover:border-foreground/40;
   }
   .btn-outline-light {
     @apply btn border border-white/40 text-white hover:bg-white/10;
-  }
-  .btn-light {
-    @apply btn bg-white text-foreground hover:bg-white/90;
   }
 
   .link-underline {
@@ -151,7 +149,7 @@
 }
 
 .animate-slide-down {
-  animation: slide-down 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slide-down 0.5s var(--ease-out) forwards;
 }
 
 @keyframes countdown-tick {
@@ -160,10 +158,28 @@
 }
 
 .animate-tick {
-  animation: countdown-tick 0.3s ease-out;
+  animation: countdown-tick 0.3s var(--ease-out);
+}
+
+/* Entrada del hero al cargar: ocurre una sola vez, así que admite algo de teatro */
+@keyframes hero-in {
+  from { transform: translateY(14px); opacity: 0; }
+}
+@keyframes hero-fade {
+  from { opacity: 0; }
+}
+.hero-in {
+  animation: hero-in 700ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 100ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    animation-name: hero-fade;
+  }
+  .taped-lift:hover {
+    translate: none;
+  }
   html {
     scroll-behavior: auto;
   }

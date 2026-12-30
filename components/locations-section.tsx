@@ -78,7 +78,7 @@ export default function LocationsSection() {
                 role="tab"
                 aria-selected={b.id === activeId}
                 onClick={() => setActiveId(b.id)}
-                className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-full px-5 py-2 text-sm font-medium transition-[color,background-color,transform] duration-200 active:scale-[0.97] ${
                   b.id === activeId ? "bg-primary text-white" : "text-white/70 hover:text-white"
                 }`}
               >

@@ -18,3 +18,5 @@ functions/dist/
 functions/package-lock.json
 # Manifest de discovery generado en predeploy (functions/scripts/gen-functions-yaml.cjs)
 functions/functions.yaml
+# Caché de TypeScript (se regenera)
+*.tsbuildinfo
