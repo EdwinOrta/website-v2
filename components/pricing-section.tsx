@@ -222,19 +222,19 @@ export default function PricingSection() {
   const [payTarget, setPayTarget] = useState<Program | null>(null)
 
   return (
-    <section id="precios" className="scroll-mt-16 py-24 md:py-32">
+    <section id="precios" className="section">
       <div className="mx-auto max-w-4xl px-5 md:px-8">
         <Reveal className="text-center">
           <p className="eyebrow">Horarios y costos</p>
-          <h2 className="display mt-3 text-5xl text-balance md:text-6xl">
+          <h2 className="section-title mt-3">
             Elige tu <em>horario</em>
           </h2>
-          <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground text-pretty md:mt-6">
             Talleres mensuales con clases dinámicas y divertidas. Todos los precios en MXN.
           </p>
         </Reveal>
 
-        <div className="mt-14 space-y-6">
+        <div className="mt-10 space-y-6 md:mt-14">
           {visiblePrograms.map((program) => {
             const programPromo = promoOn && !program.noPromo
             return (
@@ -245,11 +245,11 @@ export default function PricingSection() {
               >
                 {/* Cabecera de mosaico, como el zócalo de una casa habanera */}
                 <div aria-hidden="true" className="bg-mosaico h-5 border-b-[3px] border-primary" />
-                <div className="p-6 md:p-10">
+                <div className="p-5 sm:p-6 md:p-10">
                 <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-serif text-3xl md:text-4xl">{program.title}</h3>
+                      <h3 className="font-serif text-[1.75rem] leading-tight sm:text-3xl md:text-4xl">{program.title}</h3>
                       {program.isNew && (
                         <span className="sticker -rotate-6 px-3 py-0.5 text-base">
                           ¡Nuevo!
@@ -261,7 +261,7 @@ export default function PricingSection() {
                         </span>
                       )}
                     </div>
-                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-sm">
                       {program.description}
                     </p>
                   </div>
@@ -269,13 +269,13 @@ export default function PricingSection() {
                     href="https://wa.me/525579388566"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary shrink-0"
+                    className="btn-primary hidden shrink-0 sm:inline-flex"
                   >
                     Reservar
                   </a>
                 </header>
 
-                <ul className="mt-8 divide-y divide-border border-t border-border">
+                <ul className="mt-6 divide-y divide-border border-t border-border sm:mt-8">
                   {program.rows.map((row, index) => {
                     const prev = index > 0 ? program.rows[index - 1] : null
                     const showBranch = !!row.branch && (!prev || prev.branch !== row.branch)
@@ -302,11 +302,16 @@ export default function PricingSection() {
                               {row.days}
                               <span className="font-normal text-muted-foreground"> · {row.time}</span>
                             </p>
-                            {meta && <p className="mt-0.5 text-xs text-muted-foreground">{meta}</p>}
+                            {meta && <p className="mt-0.5 text-[13px] text-muted-foreground sm:text-xs">{meta}</p>}
                           </div>
-                          <div className="flex gap-6 sm:text-right">
+                          {/* Móvil: los precios van en fichas del mismo ancho, fáciles de comparar.
+                              Desde sm vuelven a la columna derecha de la fila. */}
+                          <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-6 sm:text-right">
                             {row.prices.map((price) => (
-                              <div key={price.label}>
+                              <div
+                                key={price.label}
+                                className="flex items-baseline justify-between gap-2 rounded-xl bg-muted/70 px-3.5 py-2.5 sm:block sm:rounded-none sm:bg-transparent sm:p-0"
+                              >
                                 <p className="text-xs text-muted-foreground">{price.label}</p>
                                 <p className="font-serif text-lg tabular-nums text-primary">
                                   {programPromo && (
@@ -328,6 +333,16 @@ export default function PricingSection() {
                     )
                   })}
                 </ul>
+
+                {/* En móvil, la acción llega después de ver horarios y precios */}
+                <a
+                  href="https://wa.me/525579388566"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary mt-3 w-full sm:hidden"
+                >
+                  Reservar
+                </a>
 
                 {/* <button onClick={() => setPayTarget(program)} className="btn-outline mt-6">
                   <CreditCard size={15} />

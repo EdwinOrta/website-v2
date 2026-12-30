@@ -20,32 +20,37 @@ const reviews = [
 
 export default function ReviewsSection() {
   return (
-    <section id="resenas" className="scroll-mt-16 bg-muted/60 py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
+    <section id="resenas" className="section overflow-hidden bg-muted/60">
+      <div className="container-page">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">★★★★★ 5.0 de nuestros alumnos</p>
-          <h2 className="display mt-3 text-5xl text-balance md:text-6xl">
+          <h2 className="section-title mt-3">
             Lo que dicen <em>de nosotros</em>
           </h2>
         </Reveal>
 
-        <div className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
-          {reviews.map((review, i) => (
-            <Reveal key={review.name} delay={i * 100}>
-              <figure className={`taped taped-lift p-7 md:p-8 ${review.tilt}`}>
+        {/* Móvil: notas deslizables. Escritorio: las tres en fila. */}
+        <Reveal
+          as="ul"
+          aria-label="Reseñas de alumnos"
+          className="snap-row mt-6 md:mx-0 md:mt-12 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0"
+        >
+          {reviews.map((review) => (
+            <li key={review.name} className="flex w-[84%] max-w-[360px] sm:w-[55%] md:w-auto md:max-w-none md:block">
+              <figure className={`taped taped-lift flex w-full flex-col p-6 md:block md:p-8 ${review.tilt}`}>
                 <span aria-hidden="true" className="block font-serif text-6xl leading-none text-primary">
                   “
                 </span>
                 <blockquote className="-mt-4 font-serif text-xl leading-snug text-pretty">
                   {review.text}
                 </blockquote>
-                <figcaption className="mt-5 font-brush text-xl text-secondary">
+                <figcaption className="mt-auto pt-5 font-brush text-xl text-secondary">
                   {review.name}
                 </figcaption>
               </figure>
-            </Reveal>
+            </li>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   )

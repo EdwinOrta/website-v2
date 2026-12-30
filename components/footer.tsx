@@ -13,7 +13,7 @@ export default function Footer() {
   return (
     <footer className="bg-ink text-white">
       <TileBand />
-      <div className="mx-auto max-w-6xl px-5 py-12 md:px-8">
+      <div className="container-page pb-28 pt-12 lg:pb-12">
         <div className="flex flex-col items-center gap-8 text-center md:flex-row md:items-start md:justify-between md:text-left">
           <div className="max-w-sm">
             <a href="#inicio" className="inline-flex items-center gap-3">
@@ -35,7 +35,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex gap-1">
             {socials.map((s) => (
               <a
                 key={s.label}
@@ -43,15 +43,15 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+                className="flex h-12 w-12 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15"
               >
-                <s.icon size={18} />
+                <s.icon size={20} />
               </a>
             ))}
           </div>
         </div>
 
-        <p className="mt-10 border-t border-white/15 pt-6 text-center text-xs text-white/50 md:text-left">
+        <p className="mt-8 border-t border-white/15 pt-6 text-center text-xs text-white/50 md:text-left">
           © 2026 Somos Candela y Pica Pica
         </p>
       </div>

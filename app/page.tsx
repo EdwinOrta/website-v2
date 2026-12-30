@@ -10,6 +10,7 @@ import FaqSection from "@/components/faq-section"
 import LocationsSection from "@/components/locations-section"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
+import MobileCta from "@/components/mobile-cta"
 
 export default function Page() {
   return (
@@ -26,6 +27,7 @@ export default function Page() {
       <FaqSection />
       <LocationsSection />
       <Footer />
+      <MobileCta />
     </main>
   )
 }

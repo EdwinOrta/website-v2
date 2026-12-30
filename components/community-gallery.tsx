@@ -12,49 +12,54 @@ export default function CommunityGallery() {
   return (
     <section
       id="comunidad"
-      className="relative scroll-mt-16 overflow-hidden bg-primary py-24 text-white md:py-32"
+      className="section relative overflow-hidden bg-primary text-white"
     >
       {/* Pared pintada: textura y listones de persiana */}
       <div aria-hidden="true" className="bg-grain pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-multiply" />
       <div aria-hidden="true" className="bg-persiana pointer-events-none absolute inset-0" />
 
-      <div className="relative mx-auto max-w-6xl px-5 md:px-8">
+      <div className="container-page relative">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="inline-block -rotate-2 font-brush text-2xl text-[hsl(43_90%_65%)]">
             Nuestra comunidad
           </p>
-          <h2 className="display mt-3 text-5xl text-balance md:text-6xl">
+          <h2 className="section-title mt-3">
             Cada clase termina en{" "}
             <span className="inline-block -rotate-2 font-brush text-[0.88em] text-[hsl(43_90%_65%)]">
               fiesta
             </span>
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-white/85 text-pretty">
+          <p className="mt-5 text-lg leading-relaxed text-white/85 text-pretty md:mt-6">
             Cientos de personas vienen cada semana a aprender y, al final, practicamos juntos en un
             gran social.
           </p>
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4 md:gap-x-7">
-          {photos.map((photo, i) => (
-            <Reveal key={photo.src} delay={i * 80}>
+        {/* Móvil: carrusel que se desliza con el dedo. Escritorio: las cuatro fotos en fila. */}
+        <Reveal
+          as="ul"
+          aria-label="Fotos de la comunidad"
+          className="snap-row mt-6 md:mx-0 md:mt-12 md:grid md:grid-cols-4 md:gap-x-7 md:overflow-visible md:px-0"
+        >
+          {photos.map((photo) => (
+            <li key={photo.src} className="w-[68%] max-w-[300px] sm:w-[42%] md:w-auto md:max-w-none">
               <figure className={`group/photo taped taped-lift text-foreground ${photo.tilt}`}>
                 <div className="relative aspect-[3/4] overflow-hidden">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
+                    sizes="(max-width: 640px) 68vw, (max-width: 768px) 42vw, 25vw"
                     className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover/photo:scale-105"
                   />
                 </div>
-                <figcaption className="pt-2 text-center font-brush text-base md:text-lg">
+                <figcaption className="pt-2 text-center font-brush text-lg">
                   {photo.caption}
                 </figcaption>
               </figure>
-            </Reveal>
+            </li>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   )

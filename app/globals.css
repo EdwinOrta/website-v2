@@ -34,7 +34,17 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Las anclas no quedan tapadas por el encabezado fijo */
+    scroll-padding-top: 4rem;
     overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Sin retraso de doble toque en controles táctiles */
+  a,
+  button {
+    touch-action: manipulation;
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -60,6 +70,32 @@
   }
   .eyebrow {
     @apply inline-block -rotate-2 font-brush text-xl text-secondary;
+  }
+
+  /* Ritmo vertical y titulares de sección: compactos en móvil, amplios en escritorio */
+  .section {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+  .section-title {
+    @apply display text-[2.6rem] text-balance sm:text-5xl md:text-6xl;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+  }
+
+  /* Carrusel táctil en móvil: se desliza con el dedo y encaja en cada tarjeta.
+     El padding vertical deja sitio a la cinta, el giro y la sombra de las tarjetas. */
+  .snap-row {
+    @apply -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 py-6;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .snap-row::-webkit-scrollbar {
+    display: none;
+  }
+  .snap-row > * {
+    @apply shrink-0 snap-center;
   }
 
   /* Foto pegada con cinta, como en una pared de La Habana */
@@ -89,7 +125,7 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium leading-tight md:min-h-11 md:text-sm;
     transition-property: background-color, border-color, color, transform;
     transition-duration: 160ms;
     transition-timing-function: ease;

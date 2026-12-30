@@ -19,6 +19,7 @@ const WHATSAPP = "https://wa.me/525579388566"
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [pastHero, setPastHero] = useState(false)
+  const [active, setActive] = useState<string | null>(null)
   // Con el menú móvil abierto, el encabezado conserva el mismo diseño que al hacer scroll
   const scrolled = pastHero || isOpen
 
@@ -34,13 +35,37 @@ export default function Navbar() {
     }
   }, [])
 
-  // Bloquea el scroll mientras el menu movil esta abierto
+  // Bloquea el scroll mientras el menu movil esta abierto y permite cerrarlo con Escape
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : ""
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false)
+    }
+    window.addEventListener("keydown", onKey)
     return () => {
       document.body.style.overflow = ""
+      window.removeEventListener("keydown", onKey)
     }
   }, [isOpen])
+
+  // Marca en el menú la sección que se está leyendo (la que cruza el centro de la pantalla)
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.getElementById(link.href.slice(1)))
+      .filter((el): el is HTMLElement => el !== null)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`)
+          else setActive((current) => (current === `#${entry.target.id}` ? null : current))
+        }
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    )
+    sections.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <>
@@ -54,7 +79,7 @@ export default function Navbar() {
         }`}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
-          <a href="#inicio" onClick={() => setIsOpen(false)} className="flex items-center gap-3">
+          <a href="#inicio" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-3">
             <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-white">
               <Image
                 src="/logo.webp?v=2"
@@ -71,7 +96,11 @@ export default function Navbar() {
             <ul className="flex items-center gap-7 text-sm">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="opacity-75 transition-opacity duration-150 hover:opacity-100">
+                  <a
+                    href={link.href}
+                    aria-current={active === link.href ? "true" : undefined}
+                    className="relative py-2 opacity-75 transition-opacity duration-150 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.23,1,0.32,1)] hover:opacity-100 aria-[current]:opacity-100 aria-[current]:after:scale-x-100"
+                  >
                     {link.label}
                   </a>
                 </li>
@@ -102,7 +131,8 @@ export default function Navbar() {
 
       {/* Menú móvil: se abre de derecha a izquierda y sus opciones entran en cascada */}
       <div
-        className={`fixed inset-0 z-[45] flex h-dvh flex-col bg-background pt-16 transition-[clip-path,visibility] duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none lg:hidden ${
+        inert={!isOpen}
+        className={`fixed inset-0 z-[45] flex h-dvh flex-col overflow-y-auto bg-background pt-16 transition-[clip-path,visibility] duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none lg:hidden ${
           isOpen
             ? "visible [clip-path:inset(0_0_0_0)]"
             : "invisible [clip-path:inset(0_0_0_100%)]"
@@ -129,10 +159,10 @@ export default function Navbar() {
                 <a
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  tabIndex={isOpen ? 0 : -1}
+                  aria-current={active === link.href ? "true" : undefined}
                   className="group block py-4"
                 >
-                  <span className="block font-serif text-4xl leading-none transition-colors group-hover:text-primary group-active:text-primary">
+                  <span className="block font-serif text-4xl leading-none transition-colors group-hover:text-primary group-active:text-primary group-aria-[current]:text-primary">
                     {link.label}
                   </span>
                 </a>
@@ -153,7 +183,6 @@ export default function Navbar() {
             href={WHATSAPP}
             target="_blank"
             rel="noopener noreferrer"
-            tabIndex={isOpen ? 0 : -1}
             className="btn-primary w-full py-4 text-base"
           >
             Inscríbete por WhatsApp
