@@ -27,13 +27,15 @@ const SITE_URL = 'https://somoscandelaypicapica.mx'
 const SITE_NAME = 'Somos Candela y Pica Pica'
 const SITE_TITLE = `Clases de Salsa en CDMX | ${SITE_NAME}`
 const SITE_DESCRIPTION =
-  'Aprende a bailar salsa en CDMX. Clases para todos los niveles, con o sin pareja, en Mixcoac.'
+  'Aprende a bailar salsa en CDMX desde cero y sin pareja. Clases en Mixcoac y Azcapotzalco, grupos pequeños y ambiente de comunidad. Consulta horarios y precios.'
 const GA_ID = 'G-4WSSTKFS49'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large', 'max-snippet': -1 } },
   icons: {
     icon: [
       { url: '/favicon.ico?v=2', sizes: '48x48', type: 'image/x-icon' },
@@ -45,6 +47,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_MX',
     siteName: SITE_NAME,
+    url: '/',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [
       {
         url: '/og-image.jpg',
@@ -56,6 +61,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ['/og-image.jpg'],
   },
 }

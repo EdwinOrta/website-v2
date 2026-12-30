@@ -9,10 +9,12 @@ import ReviewsSection from "@/components/reviews-section"
 import FaqSection from "@/components/faq-section"
 import LocationsSection from "@/components/locations-section"
 import Footer from "@/components/footer"
+import JsonLd from "@/components/json-ld"
 
 export default function Page() {
   return (
     <main>
+      <JsonLd />
       <Navbar />
       <HeroBanner />
       <PromoBanner />
