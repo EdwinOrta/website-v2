@@ -64,7 +64,7 @@ const graph = [
     address: {
       "@type": "PostalAddress",
       streetAddress: b.address.split(",")[0],
-      addressLocality: b.id === "azcapotzalco" ? "Azcapotzalco" : "Benito Juárez",
+      addressLocality: b.id === "azcapotzalco" ? "Azcapotzalco" : "Mixcoac",
       addressRegion: "Ciudad de México",
       postalCode: b.address.match(/\b\d{5}\b/)?.[0],
       addressCountry: "MX",
