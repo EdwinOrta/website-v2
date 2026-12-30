@@ -45,7 +45,6 @@ function variantSlug(label: string): string {
     Individual: "ind",
     "En pareja": "par",
     "Pareja": "dos",
-    Pareja: "par",
   }
   if (known[label]) return known[label]
   return label

@@ -87,16 +87,29 @@ export default function LocationsSection() {
             ))}
           </div>
 
-          <p className="mt-6 text-lg text-white/75">{branch.address}</p>
-
-          <dl className="mt-8 space-y-2.5 text-sm">
-            {branch.hours.map((h) => (
-              <div key={h.days} className="flex justify-between gap-6 border-b border-white/15 pb-2.5">
-                <dt className="text-white/65">{h.days}</dt>
-                <dd className="tabular-nums">{h.time}</dd>
+          {/* Todas las sucursales se apilan en la misma celda: la altura siempre es la de la más
+              alta, así la sección no cambia de tamaño al alternar entre ellas */}
+          <div className="mt-6 grid">
+            {BRANCHES.map((b) => (
+              <div
+                key={b.id}
+                aria-hidden={b.id !== activeId}
+                className={`col-start-1 row-start-1 transition-opacity duration-300 ${
+                  b.id === activeId ? "opacity-100" : "invisible opacity-0"
+                }`}
+              >
+                <p className="text-lg text-white/75">{b.address}</p>
+                <dl className="mt-8 space-y-2.5 text-sm">
+                  {b.hours.map((h) => (
+                    <div key={h.days} className="flex justify-between gap-6 border-b border-white/15 pb-2.5">
+                      <dt className="text-white/65">{h.days}</dt>
+                      <dd className="tabular-nums">{h.time}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             ))}
-          </dl>
+          </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <a
